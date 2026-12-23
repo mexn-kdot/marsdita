@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Marsdita">
 <meta property="og:description" content="Ein Reh. Eine Mission. Baby Neptun wartet!">
-<meta name="claude:search" content="Jump-and-Run-Spiel fürs Handy mit fünf Planeten-Leveln und Endlosmodus auf Pluto. Man tippt, um ein Reh mit Raumhelm über Hindernisse hüpfen zu lassen. Ein Horn macht es kurz zum Regenbogen-Einhorn, Bücher geben Superkräfte. Bunter Endless-Runner im Cartoon-Stil.">
+<meta name="claude:search" content="Jump-and-Run-Spiel fürs Handy mit fünf Planeten-Leveln, einem hungrigen Bücherwurm als Endgegner und Endlosmodus auf Pluto. Man tippt, um ein Reh mit Raumhelm über Hindernisse hüpfen zu lassen. Ein Horn macht es kurz zum Regenbogen-Einhorn, Bücher geben Superkräfte. Bunter Endless-Runner im Cartoon-Stil.">
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:#2a0f2e;overscroll-behavior:none}
@@ -85,6 +85,10 @@ const PLANETEN = [
  {n:'Neptun', s:'Kometenregen! Papa kommt trotzdem!',v:335,l:17000,lz:[.82,1.1], g:1,  o:'#0a1145',u:'#4169d8',b:'#233a9c',k:'#8fb2ff',p:'#4a78f0',typen:['komet','komet','komet','doppel','ring','kombi','springer','ufo','baum']},
  {n:'Pluto',  s:'„Ich BIN ein Planet!“ Lauf, so weit du kannst.',v:275,l:1e9,lz:[.82,1.15],g:1,o:'#120f24',u:'#8d7f9e',b:'#5b5068',k:'#e6dcec',p:'#cbb9c9',typen:['stein','baum','doppel','krater','ufo','springer','kombi','ring','komet','platt']}];
 const NEPTUN=4, PLUTO=5;
+// Endgegner auf Neptun: so viele Bücher braucht er, bis er satt ist
+const HUNGER = 5;
+const WURMREDE = ['Mjam, Shakespeare!','Etwas trocken, dieser Tolstoi.','Köstlich, diese Fußnoten!','Nachschlag, bitte!','Austen zergeht auf der Zunge.'];
+const WURMSATT = 'Burps. Danke, Neptunes Dad!';
 // ================================
 
 const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d');
@@ -97,6 +101,7 @@ addEventListener('resize',groesse);groesse();
 let zustand='start', dist=0, stufe=0, herz=3, punkte=0, t=0, objekte=[], teile=[], naechstes=0, muster=0;
 let y=0, vy=0, spruenge=0, boden=true, luft=0, puffer=0, einhorn=0, schutz=0, blase='', blaseT=0, banner=0, endeT=0, farben=null, wackel=0;
 let fluegel=0, magnet=0, schild=false, buecher=0, stapel=[], buchBanner=0, buch=null;
+let boss=null, bossDa=false, wuerfe=[];
 let halb=false, treffers=0, verpasst=0, tode=0, wind=1, losFn=null, zweiFn=null;
 {const e=document.createElement('i');e.style.left='50%';e.style.background='#fff';$('weg').append(e)}
 // Spielstand bleibt im Browser: frei = höchstes offenes Level, wertung = Einhörner je Level, rekord = Pluto-Meter
@@ -111,7 +116,7 @@ const LIED=[0,4,7,4,9,7,4,7, 5,9,12,9,7,4,2,4], BASS=[0,0,9,9,5,5,7,7];
 function musik(){if(!ac||stumm||zustand!=='lauf')return;if(naechsterTon<ac.currentTime)naechsterTon=ac.currentTime+.02;
  while(naechsterTon<ac.currentTime+.12){const w=naechsterTon-ac.currentTime,n=261.6*2**((LIED[takt%16]+stufe*2)/12);
   ton(n*(einhorn>0?2:1),.12,'triangle',.05,n*(einhorn>0?2:1),w);if(takt%2===0){const b=65.4*2**((BASS[(takt>>2)%8]+stufe*2)/12);ton(b*2,.14,'triangle',.07,b*2,w)}
-  takt++;naechsterTon+=einhorn>0?.12:.17}}
+  takt++;naechsterTon+=einhorn>0?.12:boss?.135:.17}}
 const fanfare=()=>[0,4,7,12,7,12].forEach((n,i)=>ton(392*2**(n/12),.2,'square',.05,392*2**(n/12),i*.13));
 $('ton').onclick=()=>{stumm=!stumm;$('ton').textContent=stumm?'🔇':'🔊'};
 const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
@@ -129,8 +134,8 @@ function planetenkarte(){zustand='start';einhorn=0;y=0;objekte=[];teile=[];blase
 function bibliothek(){const n=stand.gelesen.length;karte('Bibliothek',BUECHER.flatMap(b=>b.titel).map(([x])=>stand.gelesen.includes(x)?x:'? ? ?').join('\n')+'\n\n'+(n<TITELZAHL?n+' von '+TITELZAHL+' gelesen':'Alles gelesen. Summa cum Laufe!'),'Zurück',planetenkarte,{ende:true});$('karte').classList.add('bib')}
 function tonAn(){try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}}
 function sage(s,d=1.5){blase=s;blaseT=d}
-function starte(st){punkte=buecher=treffers=verpasst=tode=0;halb=false;beginne(st)}
-function beginne(st){stufe=st;dist=halb?PLANETEN[st].l/2:0;herz=3;objekte=[];teile=[];muster=0;naechstes=dist+Math.max(W,440)+60;y=vy=0;boden=true;spruenge=0;einhorn=0;schutz=0;fluegel=magnet=buchBanner=0;schild=false;wind=1;blaseT=0;banner=2.6;endeT=0;zustand='lauf';$('karte').hidden=true;$('halt').hidden=false;
+function starte(st){punkte=buecher=treffers=verpasst=tode=0;halb=bossDa=false;beginne(st)}
+function beginne(st){stufe=st;dist=bossDa?PLANETEN[st].l:halb?PLANETEN[st].l/2:0;boss=null;wuerfe=[];herz=3;objekte=[];teile=[];muster=0;naechstes=dist+Math.max(W,440)+60;y=vy=0;boden=true;spruenge=0;einhorn=0;schutz=0;fluegel=magnet=buchBanner=0;schild=false;wind=1;blaseT=0;banner=2.6;endeT=0;zustand='lauf';$('karte').hidden=true;$('halt').hidden=false;
  if(tode>=3){schild=true;sage('Ein Trostbuch als Schild!',2.5)}}
 $('los').onclick=()=>{tonAn();$('los').blur();losFn()};
 $('zwei').onclick=()=>{$('zwei').blur();zweiFn()};
@@ -146,7 +151,7 @@ addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){if(zusta
 addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 
-const tempo=x=>stufe===PLUTO?PLANETEN[PLUTO].v+Math.min(165,x/280):PLANETEN[stufe].v*(1+.12*x/PLANETEN[stufe].l);
+const tempo=x=>boss?255:stufe===PLUTO?PLANETEN[PLUTO].v+Math.min(165,x/280):PLANETEN[stufe].v*(1+.12*x/PLANETEN[stufe].l);
 function erzeuge(){const L=PLANETEN[stufe];
  while(naechstes<dist+W+250&&naechstes<L.l-500){
   const x=naechstes,v=tempo(x);
@@ -177,11 +182,27 @@ function treffer(){if(schutz>0||einhorn>0)return;
  if(herz<=0){zustand='aus';tode++;
   if(stufe===PLUTO){const m=Math.floor(dist/50),neu=m>stand.rekord;if(neu){stand.rekord=m;sichern()}
    karte(neu?'Rekord!':'Plumps!',m+' Meter für Plutos Ehre.\n'+(neu?'Pluto ist gerührt.':'Bestwert: '+stand.rekord+' Meter'),'Nochmal!',()=>starte(PLUTO),{zwei:'Zur Planetenkarte'})}
-  else karte('Plumps!','Rehe fallen immer auf die Hufe.\n'+(halb?'Weiter geht’s ab der Fahne.':'Nochmal von vorn auf dem '+PLANETEN[stufe].n+'.')+(tode===3?'\nDiesmal mit Trostbuch.':''),'Nochmal!',()=>beginne(stufe),{zwei:'Zur Planetenkarte'})}}
+  else karte('Plumps!','Rehe fallen immer auf die Hufe.\n'+(bossDa?'Der Bücherwurm hat immer noch Hunger.':halb?'Weiter geht’s ab der Fahne.':'Nochmal von vorn auf dem '+PLANETEN[stufe].n+'.')+(tode===3?'\nDiesmal mit Trostbuch.':''),'Nochmal!',()=>beginne(stufe),{zwei:'Zur Planetenkarte'})}}
 function geschafft(){const n=1+(treffers===0)+(punkte>=.75*(punkte+verpasst)),i=stufe;stand.wertung[i]=Math.max(stand.wertung[i],n);const neu=stand.frei<=i;stand.frei=Math.max(stand.frei,i+1);sichern();
  const info='⭐ '+punkte+'   📚 '+buecher+(buecher===1?' Buch':' Bücher')+' gelesen';
  if(i===NEPTUN)karte(ENDE_TITEL,ENDE+'\n\n'+info+'\n'+EIN+' '+stand.wertung.reduce((a,b)=>a+b)+' von 15 Einhörnern'+(neu?'\n\nPsst: Pluto ist beleidigt und wartet auf dich.':''),'Zu Pluto',()=>starte(PLUTO),{ende:true,zwei:'Zur Planetenkarte'});
  else karte(PLANETEN[i].n+' geschafft!',wert(n)+'\n'+info+(n<3?'\n\n'+(treffers?'Ohne Treffer':'Mit mehr Sternen')+' gibt’s noch ein Einhorn.':'\n\nPerfekt gehüpft!'),'Weiter zum '+PLANETEN[i+1].n,()=>starte(i+1),{zwei:'Zur Planetenkarte'})}
+
+// ---------- Bücherwurm ----------
+const wurmKopf=()=>{const b=boss,rein=Math.min(1,b.t*1.2),raus=Math.max(0,b.weg-1.7)*2;return [W-72+(1-rein)*190,B-122+Math.sin(b.t*2.6)*9+raus*220]};
+function bossStart(){boss={t:0,satt:0,wurf:2.3,nr:0,maul:0,weg:0,rede:'HUNGER!',redeT:2};bossDa=true;herz=3;banner=0;buch={t:'Der Bücherwurm',s:'Er hat Hunger! Fang '+HUNGER+' Bücher für ihn'};buchBanner=3.2;wackel=.4;vib(120);ton(90,.7,'sawtooth',.08,50)}
+function wurmWurf(){const b=boss,x=dist+W-104,neu=(typ,ziel,w,hh,dx=0)=>objekte.push({typ,x:x+dx,h:105,ziel,w,hh,r:Math.random(),nr:Math.random()*4|0});
+ b.nr++;b.maul=.3;ton(170,.15,'square',.05,90);
+ if(b.nr%3===0){const hoch=pick([52,125,165]);neu('futter',hoch,34,34);if(hoch>100&&b.satt>1)neu('tinte',0,34,28)}
+ else if(Math.random()<.35)neu('blatt',94,40,26);
+ else{neu('tinte',0,34,28);if(b.satt>2&&Math.random()<.5)neu('tinte',0,34,28,34)}
+ b.wurf=1.2-b.satt*.06}
+function bossSchritt(dt){const b=boss;b.t+=dt;b.maul-=dt;b.redeT-=dt;
+ for(const o of objekte)if(o.ziel!==undefined)o.h+=(o.ziel-o.h)*Math.min(1,dt*7);
+ for(const w of wuerfe){w.t+=dt*2.3;if(w.t>=1&&b.satt<HUNGER){b.satt++;b.maul=.45;const [x,yy]=wurmKopf();funken(dist+x-20,B-yy,18,'#fff8e6');ton(220,.12,'square',.06,330);b.rede=WURMREDE[(b.satt-1)%WURMREDE.length];b.redeT=1.5;
+   if(b.satt>=HUNGER){for(const o of objekte)funken(o.x,o.h+14,10);objekte=[];b.rede=WURMSATT;b.redeT=3;ton(120,.6,'sawtooth',.09,60);vib(150);fanfare()}}}
+ wuerfe=wuerfe.filter(w=>w.t<1);
+ if(b.satt>=HUNGER)b.weg+=dt;else if((b.wurf-=dt)<=0)wurmWurf()}
 
 function schritt(dt){
  if(zustand==='pause')return;
@@ -196,7 +217,8 @@ function schritt(dt){
  dist+=tempo(dist)*wind*dt*(einhorn>0?1.2:1);
  const px=dist+PX;
  if(!halb&&stufe!==PLUTO&&px>=L.l/2+PX){halb=true;fanfare();sage('Zwischenstopp!')}
- if(dist>=L.l){dist=L.l;zustand='finale';einhorn=0;objekte=[];$('halt').hidden=true;if(stufe===NEPTUN){blase='Mein Baby!';blaseT=3}else sage('Geschafft!',2);fanfare();vib([60,60,60]);return}
+ if(dist>=L.l&&stufe===NEPTUN&&!(boss&&boss.weg>2.6)){if(!boss)bossStart();bossSchritt(dt)}
+ else if(dist>=L.l){if(boss)boss=null;else dist=L.l;zustand='finale';einhorn=0;objekte=[];$('halt').hidden=true;if(stufe===NEPTUN){blase='Mein Baby!';blaseT=3}else sage('Geschafft!',2);fanfare();vib([60,60,60]);return}
  // Bewegliches
  for(const o of objekte){o.alt=o.h;
   if(o.typ==='springer')o.h=Math.abs(Math.sin(t*2.7+o.r*9))*88;
@@ -214,11 +236,12 @@ function schritt(dt){
  if(magnet>0)for(const o of objekte)if(o.typ==='stern'&&Math.abs(o.x-px)<240){const q=Math.min(1,dt*9);o.x+=(px-o.x)*q;o.h+=(y+30-o.h)*q}
  // Berührungen
  for(const o of objekte){if(o.weg||zustand!=='lauf')continue;const dx=Math.abs(px-o.x);
-  if(o.typ==='stern'||o.typ==='horn'||o.typ==='buch'){if(dx<o.w/2+20&&y<o.h+o.hh/2+4&&y+58>o.h-o.hh/2){o.weg=1;
+  if(o.typ==='stern'||o.typ==='horn'||o.typ==='buch'||o.typ==='futter'){if(dx<o.w/2+20&&y<o.h+o.hh/2+4&&y+58>o.h-o.hh/2){o.weg=1;
     if(o.typ==='stern'){punkte++;ton(880,.09,'triangle',.06,1320);funken(o.x,o.h,4,'#ffe14d')}
     else if(o.typ==='buch')lies(o);
+    else if(o.typ==='futter'){wuerfe.push({x:o.x-dist,y:B-o.h,t:0,nr:o.nr});ton(660,.12,'triangle',.07,990);vib(30)}
     else{einhorn=5;sage(pick(EINHORNRUF),2);fanfare();vib(50);funken(o.x,o.h,30)}}}
-  else if(o.typ==='stein'||o.typ==='baum'||o.typ==='ufo'||o.typ==='springer'||(o.typ==='komet'&&o.da)){if(dx<o.w/2+10&&y<o.h+o.hh-6&&y+48>o.h+4){
+  else if(o.typ==='stein'||o.typ==='baum'||o.typ==='ufo'||o.typ==='springer'||o.typ==='tinte'||o.typ==='blatt'||(o.typ==='komet'&&o.da)){if(dx<o.w/2+10&&y<o.h+o.hh-6&&y+48>o.h+4){
     if(einhorn>0){o.weg=1;punkte+=3;funken(o.x,o.h+20,22);ton(160,.2,'square',.06,600)}else treffer()}}}
  objekte=objekte.filter(o=>{if(o.weg)return false;if(o.x+o.w/2>dist-160)return true;if(o.typ==='stern')verpasst++;return false});erzeuge();
 }
@@ -266,6 +289,17 @@ function himmelsplanet(i,x,y0,r){const p=PLANETEN[i];kreis(x,y0,r,p.p);g.save();
  kreis(x+r*.55,y0+r*.35,r*1.05,'#0000001c');g.restore();
  if(i===2){g.strokeStyle='#f8e8bb';g.lineWidth=r*.17;g.beginPath();g.ellipse(x,y0,r*1.75,r*.42,-.25,-.35,Math.PI+.35);g.stroke()}}
 
+function zeigBuch(x,yy,f,m=1,w=0){g.save();g.translate(x,yy);g.rotate(w);g.scale(m,m);g.fillStyle=f;g.fillRect(-15,-19,30,38);g.fillStyle='#fffaf0';g.fillRect(-11,14,26,4);g.fillStyle='#0003';g.fillRect(-15,-19,5,38);g.strokeStyle='#ffe14d';g.lineWidth=1.5;g.strokeRect(-7,-15,18,25);stern(2,-3,6.5,'#ffe14d');g.restore()}
+function maleWurm(){const b=boss,[hx,hy]=wurmKopf(),dick=25+b.satt*3,fx=hx+48,fy=B+30+Math.max(0,b.weg-1.7)*440;
+ oval(fx,B+5,dick+20,9,'#12194a');
+ for(let i=0;i<=7;i++){const q=i/7,x=(1-q)*(1-q)*fx+2*q*(1-q)*(fx+18)+q*q*hx,yy=(1-q)*(1-q)*fy+2*q*(1-q)*(hy+10)+q*q*hy;if(yy>B+26)continue;kreis(x,yy,dick+Math.sin(b.t*4-i)*1.5,i%2?'#8fd14f':'#74b83c');oval(x-dick*.45,yy+3,dick*.38,dick*.6,'#d8f0a8')}
+ kreis(hx,hy,39,'#9be05a');oval(hx-6,hy+20,24,b.maul>0?14:4,'#4a1230');if(b.maul>0){oval(hx-6,hy+27,13,6,'#ff7f9f');g.fillStyle='#fff';g.fillRect(hx-13,hy+8,7,7);g.fillRect(hx-5,hy+8,7,7)}
+ oval(hx-29,hy+12,6,4,'#ff9f9f99');oval(hx+22,hy+12,6,4,'#ff9f9f99');
+ for(const e of [-19,11]){const zu=b.satt>=HUNGER;kreis(hx+e,hy-9,13.5,'#fff');if(zu)linie([[hx+e-7,hy-8],[hx+e,hy-4],[hx+e+7,hy-8]],'#22331a',3);else{kreis(hx+e-5,hy-7,6,'#22331a');kreis(hx+e-7,hy-9,2,'#fff')}g.strokeStyle='#5a2d1a';g.lineWidth=3.5;g.beginPath();g.arc(hx+e,hy-9,14,0,7);g.stroke()}linie([[hx-5,hy-10],[hx-3,hy-10]],'#5a2d1a',3.5);
+ g.fillStyle='#1b1b33';g.fillRect(hx-20,hy-43,40,12);g.beginPath();g.moveTo(hx-38,hy-46);g.lineTo(hx,hy-60);g.lineTo(hx+38,hy-46);g.lineTo(hx,hy-34);g.fill();linie([[hx,hy-47],[hx+30,hy-42],[hx+31,hy-26+Math.sin(b.t*5)*2]],'#ffd23f',2.5);kreis(hx+31,hy-24,3.5,'#ffd23f');
+ for(const w of wuerfe){const q=w.t;zeigBuch(w.x+(hx-14-w.x)*q,w.y+(hy+14-w.y)*q-Math.sin(q*Math.PI)*70,BUECHER[w.nr].f,1-q*.4,q*9)}
+ for(let i=0;i<HUNGER;i++){g.globalAlpha=i<b.satt?1:.28;zeigBuch(W/2+(i-(HUNGER-1)/2)*34,134,i<b.satt?BUECHER[i%4].f:'#dfe6ff',.75)}g.globalAlpha=1}
+
 function sprech(x,yy,s){g.font='800 15px "Trebuchet MS",system-ui,sans-serif';const w=g.measureText(s).width+24;x=Math.max(10,Math.min(W-w-10,x));g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(x,yy-32,w,32,14):g.rect(x,yy-32,w,32);g.fill();g.beginPath();g.moveTo(x+18,yy-2);g.lineTo(x+34,yy-2);g.lineTo(x+20,yy+10);g.fill();g.fillStyle='#3a1035';g.textAlign='left';g.textBaseline='middle';g.fillText(s,x+12,yy-15)}
 
 function male(){
@@ -275,7 +309,7 @@ function male(){
  if(stufe===3&&zustand==='lauf'){g.translate(W/2,B);g.rotate(Math.sin(t*.7)*.075);g.translate(-W/2,-B)}
  const v=g.createLinearGradient(0,0,0,B);v.addColorStop(0,co);v.addColorStop(1,cu);g.fillStyle=v;g.fillRect(-90,-90,W+180,H+180);
  for(let i=0;i<60;i++){const x=((i*137.5-dist*(.02+i%3*.015))%(W+20)+W+20)%(W+20)-10,yy=(i*71.3)%(B*.75);g.globalAlpha=.35+.35*Math.sin(t*2+i);kreis(x,yy,i%7?1.2:2.2,'#fff')}g.globalAlpha=1;
- if(stufe<PLUTO&&!(stufe===NEPTUN&&(zustand==='finale'||zustand==='fertig'))){const f=dist/P.l;himmelsplanet(stufe+1,W*(.86-f*.2),B*.40,28+f*34)}
+ if(stufe<PLUTO&&!(stufe===NEPTUN&&(zustand==='finale'||zustand==='fertig'))){const f=Math.min(1,dist/P.l);himmelsplanet(stufe+1,W*(.86-f*.2),B*.40,28+f*34)}
  g.globalAlpha=.45;for(const [e,h,q] of [[.15,75,.011],[.35,38,.017]]){g.fillStyle=cb;g.beginPath();g.moveTo(-63,B+5);for(let x=-63;x<=W+72;x+=9){const w=(x+dist*e)*q;g.lineTo(x,B-h-Math.sin(w)*h*.35-Math.sin(w*2.3)*h*.2)}g.lineTo(W+72,B+5);g.fill()}g.globalAlpha=1;
  // Boden
  g.fillStyle=cb;g.fillRect(-90,B,W+180,H-B+90);g.fillStyle=ck;g.fillRect(-90,B,W+180,9);
@@ -286,6 +320,9 @@ function male(){
  for(const o of objekte){const x=o.x-dist,yy=B-o.h;
   if(o.typ==='springer'){const d=1-Math.min(1,o.h/30)*.18;oval(x,B+4,18-o.h*.08,4,'#0003');g.save();g.translate(x,yy);g.scale(2-d,d);linie([[-9,-4],[-14,0]],'#c22f7d',6);linie([[9,-4],[14,0]],'#c22f7d',6);oval(0,-16,17,15,'#ff5fa2');linie([[-7,-28],[-10,-37]],'#ff5fa2',3);linie([[7,-28],[10,-37]],'#ff5fa2',3);kreis(-10,-38,3.4,'#ffe14d');kreis(10,-38,3.4,'#ffe14d');kreis(-6,-19,5,'#fff');kreis(6,-19,5,'#fff');kreis(-7,-18,2.4,'#111');kreis(5,-18,2.4,'#111');oval(-1,-9,5,2.6,'#5c0f38');g.restore();continue}
   if(o.typ==='ring'){g.strokeStyle='#8c6a2c';g.lineWidth=13;g.beginPath();g.ellipse(x,yy+9,o.w/2-4,7,0,0,7);g.stroke();g.strokeStyle='#ffe7a3';g.lineWidth=8;g.beginPath();g.ellipse(x,yy+6,o.w/2-4,6,0,0,7);g.stroke();continue}
+  if(o.typ==='tinte'){oval(x,yy+1,20,5,'#1a1030');oval(x,yy-9,16,14,'#6a35bd');oval(x-9,yy-20,5,6,'#6a35bd');oval(x+8,yy-23,4,6,'#6a35bd');kreis(x-5,yy-12,3.6,'#fff');kreis(x+5,yy-12,3.6,'#fff');kreis(x-6,yy-11,1.8,'#000');kreis(x+4,yy-11,1.8,'#000');oval(x-8,yy-19,2,3,'#7a62c9');continue}
+  if(o.typ==='blatt'){g.save();g.translate(x,yy-13+Math.sin(t*6+o.r*9)*3);g.rotate(Math.sin(t*7+o.r*9)*.25);g.fillStyle='#fffaf0';g.fillRect(-20,-13,40,26);g.fillStyle='#b3a58c';for(let j=0;j<4;j++)g.fillRect(-15,-8+j*5,j===3?16:30,1.8);linie([[-6,-16],[6,-10]],'#d6263c',2.5);linie([[6,-16],[-6,-10]],'#d6263c',2.5);g.restore();continue}
+  if(o.typ==='futter'){oval(x,yy,29,29,'#ffe14d33');zeigBuch(x,yy,BUECHER[o.nr].f,1,Math.sin(t*4)*.15);continue}
   if(o.typ==='komet'){const q=Math.max(0,x-PX-205);if(!o.da){g.globalAlpha=.5+.5*Math.sin(t*22);g.strokeStyle='#ff4d4d';g.lineWidth=3;g.beginPath();g.ellipse(x,B+4,24,6,0,0,7);g.stroke();g.globalAlpha=1}
    const kx=x+q*.6,ky=yy-15-q*1.9;if(!o.da)[['#ff5a5f',13],['#ff9f43',9],['#ffe14d',5]].forEach(([c,w],i)=>linie([[kx,ky],[kx+(46-i*11),ky-(120-i*30)]],c,w));else for(let i=-1;i<2;i++)oval(x+i*10,ky-14-Math.abs(Math.sin(t*9+i))*7,5,11,i?'#ff9f43':'#ffe14d');
    kreis(kx,ky,17,'#5a4668');kreis(kx-5,ky-5,4,'#7d6790');kreis(kx+6,ky+4,3,'#7d6790');kreis(kx-6,ky+3,2,'#fff');kreis(kx+2,ky-2,2,'#fff');continue}
@@ -297,6 +334,7 @@ function male(){
   else if(o.typ==='buch'){const h=yy+Math.sin(t*4)*4,f=BUECHER[o.nr].f;for(let i=0;i<8;i++){const a=t*1.5+i*Math.PI/4;linie([[x+Math.cos(a)*25,h+Math.sin(a)*25],[x+Math.cos(a)*31,h+Math.sin(a)*31]],'#fff3c4',2.5)}
    g.save();g.translate(x,h);g.rotate(Math.sin(t*3)*.12);g.fillStyle=f;g.fillRect(-15,-19,30,38);g.fillStyle='#fffaf0';g.fillRect(-11,14,26,4);g.fillStyle='#0003';g.fillRect(-15,-19,5,38);g.strokeStyle='#ffe14d';g.lineWidth=1.5;g.strokeRect(-7,-15,18,25);stern(2,-3,6.5,'#ffe14d');g.restore()}
   else if(o.typ==='horn'){const h=yy+Math.sin(t*5)*4;REGEN.forEach((c,i)=>{g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.arc(x,h,28-i*2.6,t*3+i*.2,t*3+i*.2+4.4);g.stroke()});g.fillStyle='#ffd23f';g.beginPath();g.moveTo(x-6,h+11);g.lineTo(x+2,h-15);g.lineTo(x+7,h+10);g.fill()}}
+ if(boss)maleWurm();
  const fuss=B-y,ein=einhorn>0;
  if(stufe===NEPTUN&&(zustand==='finale'||zustand==='fertig'))babyNeptun(Math.min(W-68,PX+215),B);
  if(ein)REGEN.forEach((c,i)=>{const p=[];for(let x=-66;x<=PX-14;x+=8)p.push([x,fuss-43+i*6+Math.sin(x*.05+t*9)*4]);linie(p,c,6.5)});
@@ -309,6 +347,7 @@ function male(){
   let r=0;for(const [v,b] of [[fluegel,0],[magnet,2]])if(v>0){linie([[PX-24,fuss+16+r],[PX+24,fuss+16+r]],'#0005',6);linie([[PX-24,fuss+16+r],[PX-24+48*v/BUECHER[b].z,fuss+16+r]],BUECHER[b].f,4);r+=9}}
  for(const p of teile){g.globalAlpha=Math.min(1,p.l*2);kreis(p.x-dist,B-p.y,p.r,p.f)}g.globalAlpha=1;
  if(blaseT>0&&zustand!=='fertig')sprech(PX+18,fuss-(ein?100:92),blase);
+ if(boss&&boss.redeT>0){const [hx,hy]=wurmKopf();sprech(hx-90,hy-72,boss.rede)}
  if(stufe===NEPTUN&&zustand==='finale'&&endeT>.5)sprech(Math.min(W-68,PX+215)-34,B-150,'PAPA!!!');
  g.shadowColor='#000b';g.shadowBlur=7*S;
  if(buchBanner>0&&banner<=0&&zustand==='lauf'){g.globalAlpha=Math.min(1,buchBanner*2);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='800 25px "Trebuchet MS",system-ui,sans-serif';g.fillText('„'+buch.t+'“',W/2,B*.36,W-24);g.font='600 17px "Trebuchet MS",system-ui,sans-serif';g.fillText(buch.s,W/2,B*.36+30,W-24);g.globalAlpha=1}
