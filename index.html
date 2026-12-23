@@ -93,16 +93,21 @@ const OUTFITS = [
  {id:'bunt',  n:'Regenbogen',  w:'Alle 15 Einhörner',frei:()=>einhoerner()>=15},
  {id:'pop',   n:'Popstar',     w:'10 Platten im Ufo',frei:()=>stand.platten.length>=GENUG}];
 const TITELZAHL = BUECHER.reduce((n,b)=>n+b.titel.length,0);
+const PLATTENRUF = ['Mein Jam!','Lauter!','Ohrwurm-Alarm!','Huf-ta-ta, Huf-ta-ta!','Da kriegt man ja Rehhaut!','Nur echt auf Vinyl!','Das geht ins Geweih!','Kreisch!','Tour-Tickets, bitte!','Das war meine Phase!','Seite B ist besser!','Das läuft bei mir im Wald!'];
+const KENNICH = ['Kenn ich auswendig! +5','Doppelt hält besser! +5','Die Deluxe-Version! +5','Signiert! +5','Limitierte Auflage! +5','Die tausch ich! +5'];
+const KRATZER = ['Kratzer! Platte weg.','Neeein, meine Platte!','Jetzt hat sie einen Sprung!'];
+const DISCOAUA = {moonwalk:['Rückwärts überrollt!','Er hat nicht mal geguckt!','Smooth, aber aua!'],kugel:['Voll die Kugel!','Glitzer im Auge!','Disco-Beule!'],sonst:['Autsch, der Bass!','Zu laut! Zu nah!','Wer stellt das hierhin?']};
+const GAESTE = ['tee','eule','kuh','buch'];
 const EINHORNRUF = ['EINHORN-MODUS!','Expecto Patrohorn!'];
 // v = Tempo, l = Länge, lz = Abstand der Hindernisse in Sekunden, g = Schwerkraft, typen = was vorkommt (mehrfach = häufiger)
 const PLANETEN = [
- {n:'Mars',   s:'Heimat. Staubig, aber meins.',      v:262,l:11000, lz:[.95,1.3], g:1,  o:'#2a0f2e',u:'#d9643a',b:'#a83b22',k:'#f0915a',p:'#e8703f',typen:['stein','stein','baum','doppel','platt','krater','ufo']},
- {n:'Jupiter',s:'Festhalten, Sturmböen!',            v:285,l:13000,lz:[.88,1.2], g:1,  o:'#2b1636',u:'#dd9a5c',b:'#8f5836',k:'#f3cf9b',p:'#e0a36a',typen:['stein','baum','doppel','krater','ufo','springer','springer','kombi']},
- {n:'Saturn', s:'Von Ring zu Ring, nicht runterfallen!',v:305,l:14500,lz:[.85,1.15],g:1,o:'#1c1b45',u:'#cfa968',b:'#7d6840',k:'#f5e2a4',p:'#ecd08a',typen:['ring','ring','ring','krater','platt','baum','doppel','ufo','springer']},
- {n:'Uranus', s:'Liegt schief und wiegt fast nichts.',v:318,l:15000,lz:[1.15,1.45],g:.7,o:'#0d2c4a',u:'#66c6c4',b:'#2f7f8a',k:'#b9f3ea',p:'#8fe3df',typen:['stein','baum','doppel','krater','ufo','ufo','springer','springer']},
- {n:'Neptun', s:'Kometenregen! Papa kommt trotzdem!',v:335,l:17000,lz:[.82,1.1], g:1,  o:'#0a1145',u:'#4169d8',b:'#233a9c',k:'#8fb2ff',p:'#4a78f0',typen:['komet','komet','komet','doppel','ring','kombi','springer','ufo','baum']},
- {n:'Pluto',  s:'„Ich BIN ein Planet!“ Lauf, so weit du kannst.',v:275,l:1e9,lz:[.82,1.15],g:1,o:'#120f24',u:'#8d7f9e',b:'#5b5068',k:'#e6dcec',p:'#cbb9c9',typen:['stein','baum','doppel','krater','ufo','springer','kombi','ring','komet','platt']},
- {n:'Disco-Ufo',s:'Sammle Schallplatten!',v:285,l:9800,lz:[.95,1.2],g:1,o:'#14052b',u:'#4a1178',b:'#1c0b33',k:'#ff5fd2',p:'#ff5fd2',typen:['box','turm','zwei','ufo','platt','moonwalk','moonwalk']}];
+ {n:'Mars',   s:'Heimat. Staubig, aber meins.',      v:272,l:11000, lz:[.92,1.25], g:1,  o:'#2a0f2e',u:'#d9643a',b:'#a83b22',k:'#f0915a',p:'#e8703f',typen:['stein','stein','baum','doppel','platt','krater','ufo','riese','schlucht','pilz']},
+ {n:'Jupiter',s:'Festhalten, Sturmböen!',            v:300,l:13000,lz:[.85,1.15], g:1,  o:'#2b1636',u:'#dd9a5c',b:'#8f5836',k:'#f3cf9b',p:'#e0a36a',typen:['stein','baum','doppel','krater','ufo','springer','springer','kombi','riese','riese','schlucht','pilz']},
+ {n:'Saturn', s:'Von Ring zu Ring, nicht runterfallen!',v:318,l:14500,lz:[.82,1.1],g:1,o:'#1c1b45',u:'#cfa968',b:'#7d6840',k:'#f5e2a4',p:'#ecd08a',typen:['ring','ring','ring','krater','platt','doppel','ufo','springer','riese','schlucht','schlucht','pilz']},
+ {n:'Uranus', s:'Liegt schief und wiegt fast nichts.',v:330,l:15000,lz:[1.12,1.4],g:.7,o:'#0d2c4a',u:'#66c6c4',b:'#2f7f8a',k:'#b9f3ea',p:'#8fe3df',typen:['stein','baum','doppel','ufo','ufo','springer','springer','riese','riese','schlucht','pilz']},
+ {n:'Neptun', s:'Kometenregen! Papa kommt trotzdem!',v:348,l:17000,lz:[.8,1.05], g:1,  o:'#0a1145',u:'#4169d8',b:'#233a9c',k:'#8fb2ff',p:'#4a78f0',typen:['komet','komet','komet','doppel','ring','kombi','springer','ufo','riese','riese','schlucht','pilz']},
+ {n:'Pluto',  s:'„Ich BIN ein Planet!“ Lauf, so weit du kannst.',v:285,l:1e9,lz:[.8,1.1],g:1,o:'#120f24',u:'#8d7f9e',b:'#5b5068',k:'#e6dcec',p:'#cbb9c9',typen:['stein','baum','doppel','krater','ufo','springer','kombi','ring','komet','platt','riese','riese','schlucht','pilz']},
+ {n:'Disco-Ufo',s:'Sammle Schallplatten!',v:298,l:9800,lz:[.9,1.15],g:1,o:'#14052b',u:'#4a1178',b:'#1c0b33',k:'#ff5fd2',p:'#ff5fd2',typen:['box','turm','zwei','ufo','platt','moonwalk','moonwalk','kugel','kugel','riese','riese']}];
 // Extra-Level im großen Ufo (kommt einmal pro Level auf Jupiter bis Neptun vorbei)
 const DISCO=6, GENUG=10; // so viele verschiedene Platten bis zum Popstar-Outfit
 const PLATTEN = [
@@ -124,6 +129,8 @@ const $=id=>document.getElementById(id), cv=$('c');
 let g=cv.getContext('2d');
 const REGEN=['#ff5a5f','#ff9f43','#ffe14d','#5fd97a','#4db8ff','#b07cff'];
 const PX=74, GRAV=1900, rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+// Reihum in zufälliger Folge: erst wenn alle dran waren, geht es von vorn los
+const stapelVon=new Map(), reihum=a=>{let b=stapelVon.get(a);if(!b||!b.length){b=[...a].sort(()=>Math.random()-.5);stapelVon.set(a,b)}return b.pop()};
 let W,H,B,S;
 function groesse(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2.5);S=Math.min(w/440,h/540);W=w/S;H=h/S;B=H*.74;cv.width=w*d;cv.height=h*d;S*=d}
 addEventListener('resize',groesse);groesse();
@@ -131,6 +138,7 @@ addEventListener('resize',groesse);groesse();
 let zustand='start', dist=0, stufe=0, herz=3, punkte=0, t=0, objekte=[], teile=[], naechstes=0, muster=0;
 let y=0, vy=0, spruenge=0, boden=true, luft=0, puffer=0, einhorn=0, schutz=0, blase='', blaseT=0, banner=0, endeT=0, farben=null, wackel=0;
 let fluegel=0, magnet=0, schild=false, buecher=0, stapel=[], buchBanner=0, buch=null;
+let grund='', dunkel=0, dunkelNr=0, serie=0, gast=null, gastT=4;
 let rueck=null, mutterDa=false, mutterWar=false, sogX=0, blitz=0, outfitT=0, hierNeu=[];
 let boss=null, bossDa=false, wuerfe=[];
 let halb=false, treffers=0, verpasst=0, tode=0, wind=1, losFn=null, zweiFn=null;
@@ -178,7 +186,7 @@ function plattenkiste(){const m=stand.platten.length;karte('Platten '+m+'/'+PLAT
 function tonAn(){try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}}
 function sage(s,d=1.5){blase=s;blaseT=d}
 function starte(st){punkte=buecher=treffers=verpasst=tode=0;halb=bossDa=mutterWar=false;beginne(st)}
-function beginne(st){stufe=st;dist=bossDa?PLANETEN[st].l:halb?PLANETEN[st].l/2:0;boss=null;wuerfe=[];rueck=null;mutterDa=mutterWar;herz=3;objekte=[];teile=[];muster=0;naechstes=dist+Math.max(W,440)+60;y=vy=0;boden=true;spruenge=0;einhorn=0;schutz=0;fluegel=magnet=buchBanner=0;schild=false;wind=1;blaseT=0;banner=2.6;endeT=0;zustand='lauf';$('karte').hidden=true;$('halt').hidden=false;
+function beginne(st){stufe=st;dist=bossDa?PLANETEN[st].l:halb?PLANETEN[st].l/2:0;boss=null;wuerfe=[];rueck=null;mutterDa=mutterWar;serie=0;dunkel=0;herz=3;objekte=[];teile=[];muster=0;naechstes=dist+Math.max(W,440)+60;y=vy=0;boden=true;spruenge=0;einhorn=0;schutz=0;fluegel=magnet=buchBanner=0;schild=false;wind=1;blaseT=0;banner=2.6;endeT=0;zustand='lauf';$('karte').hidden=true;$('halt').hidden=false;
  if(tode>=3){schild=true;sage('Ein Trostbuch als Schild!',2.5)}}
 $('los').onclick=()=>{tonAn();$('los').blur();losFn()};
 $('zwei').onclick=()=>{$('zwei').blur();zweiFn()};
@@ -207,7 +215,9 @@ function erzeuge(){const L=PLANETEN[stufe];
    if(wahl==='box'){neu('box',0,0,36,34);gut(0,112)}
    else if(wahl==='turm'){neu('box',0,0,36,58);gut(0,pick([128,165]))}
    else if(wahl==='zwei'){neu('box',0,0,36,34);neu('box',38,0,36,34);gut(19,150);lang=38}
-   else if(wahl==='moonwalk'){neu('moonwalk',v*.4,0,30,64);gut(v*.4-50,150);lang=v*.4}
+   else if(wahl==='moonwalk'){neu('moonwalk',v*.55,0,30,64);gut(v*.55-60,150);lang=v*.55}
+   else if(wahl==='kugel'){neu('kugel',v*.5,0,420,0);gut(v*.5,pick([34,165]));lang=v*1.15}
+   else if(wahl==='riese'){neu('box',0,0,36,116);gut(0,168);lang=v*.2}
    else if(wahl==='ufo'){neu('ufo',0,92,52,26);gut(0,34)}
    else{neu('platt',60,78,170,12);neu('box',70,0,36,34);gut(30,112);gut(100,112);lang=130}}
   else if(muster%15===6)neu('horn',0,52,34,34);
@@ -217,6 +227,9 @@ function erzeuge(){const L=PLANETEN[stufe];
   else if(wahl==='doppel'){neu('stein',0,0,34,30);neu('stein',36,0,34,30);sterne(2,0,36,150);lang=36}
   else if(wahl==='krater'){neu('krater',0,0,v*rnd(.32,.45),0);sterne(2,-22,44,90);lang=30}
   else if(wahl==='ufo'){neu('ufo',0,92,52,26);sterne(3,-40,40,22)}
+  else if(wahl==='riese'){const hh=L.g<1?162:116;neu('riese',0,0,34,hh);sterne(2,-18,36,hh+46);lang=v*.2}
+  else if(wahl==='schlucht'){const w=v*(L.g<1?1.12:.86);neu('krater',w/2,0,w,0);sterne(3,w/2-40,40,L.g<1?205:160);lang=w}
+  else if(wahl==='pilz'){neu('pilz',0,0,46,26);for(let i=0;i<4;i++)neu('stern',55+i*42,[140,185,205,190][i],24,24);lang=v*.6}
   else if(wahl==='springer'){neu('springer',0,0,34,30);sterne(1,0,0,150)}
   else if(wahl==='kombi'){neu('stein',0,0,34,30);neu('ufo',v*.78,92,52,26);sterne(2,v*.78-20,40,22);lang=v*.78}
   else if(wahl==='komet'){neu('komet',0,0,34,30);sterne(2,-20,40,110)}
@@ -230,20 +243,23 @@ function lies(o){const b=BUECHER[o.nr],neu=b.titel.filter(x=>!stand.gelesen.incl
  if(buch.k==='fluegel')fluegel=buch.z;else if(buch.k==='magnet')magnet=buch.z;else if(buch.k==='schild')schild=true;else herz=Math.min(3,herz+1)}
 function einsaugen(o){zustand='sog';endeT=0;vy=0;sogX=o.x-dist;mutterWar=true;sage('Huch?!',1.2);ton(200,1.2,'sine',.09,1400);vib([40,40,40,40,80])}
 function discoStart(){rueck={stufe,dist,objekte:objekte.filter(o=>o.typ!=='mutter'),naechstes,muster,halb,herz,verpasst,schild,fluegel,magnet};
- stufe=DISCO;dist=0;objekte=[];teile=[];muster=0;naechstes=Math.max(W,440)+80;einhorn=fluegel=magnet=0;schild=false;hierNeu=[];outfitT=0;y=150;vy=0;spruenge=1;boden=false;schutz=1;blitz=1;banner=2.6;buchBanner=0;zustand='lauf';fanfare()}
-function zurueck(){({stufe,dist,objekte,naechstes,muster,halb,herz,verpasst,schild,fluegel,magnet}=rueck);rueck=null;teile=[];y=130;vy=0;spruenge=1;boden=false;schutz=2.2;blitz=1;banner=buchBanner=0;zustand='lauf';sage('Das glaubt mir keiner!',2)}
+ stufe=DISCO;dist=0;objekte=[];teile=[];muster=0;naechstes=Math.max(W,440)+80;einhorn=fluegel=magnet=0;schild=false;hierNeu=[];outfitT=0;dunkel=dunkelNr=0;y=150;vy=0;spruenge=1;boden=false;schutz=1;blitz=1;banner=2.6;buchBanner=0;zustand='lauf';fanfare()}
+function zurueck(){({stufe,dist,objekte,naechstes,muster,halb,herz,verpasst,schild,fluegel,magnet}=rueck);rueck=null;teile=[];dunkel=0;y=130;vy=0;spruenge=1;boden=false;schutz=2.2;blitz=1;banner=buchBanner=0;zustand='lauf';sage('Das glaubt mir keiner!',2)}
+function zaehleSerie(){if(++serie%25===0){if(herz<3){herz++;sage('25er-Serie! Ein Herz dazu.',1.8)}else{punkte+=5;sage('25er-Serie! +5',1.8)}ton(784,.25,'triangle',.07,1568)}}
 function nimmPlatte(o){const offen=PLATTEN.filter(p=>!stand.platten.includes(p[0]));vib(30);[0,7,12].forEach((n,i)=>ton(440*2**(n/12),.12,'square',.04,440*2**(n/12),i*.06));funken(o.x,o.h,14);
- if(!offen.length){punkte+=5;sage('Kenn ich auswendig! +5',1.2);return}
+ if(!offen.length){punkte+=5;sage(reihum(KENNICH),1.3);return}
+ sage(reihum(PLATTENRUF),1.3);
  const p=pick(offen);stand.platten.push(p[0]);hierNeu.push(p[0]);const n=stand.platten.length;
  if(n===GENUG){stand.outfit='pop';if(!stand.gesehen.includes('pop'))stand.gesehen.push('pop');buch={t:'Neues Outfit: Popstar!',s:'Schon angezogen. Bühne frei!'};buchBanner=outfitT=3.2;fanfare();vib([60,40,60]);for(let i=0;i<3;i++)funken(dist+PX,y+30,25)}
  else if(outfitT<=0){buch={t:p[0],s:p[1]+(n<GENUG?'  ·  noch '+(GENUG-n):'')};buchBanner=1.9}
  sichern()}
-function treffer(){if(schutz>0||einhorn>0)return;
+// Pendelnde Discokugel: Aufhängung bei o.x, liefert Ort (Welt-x, Höhe über Boden)
+const kugelOrt=o=>{const a=.8*Math.sin(t*2.7+o.r*6.28);return [o.x+Math.sin(a)*262,326-Math.cos(a)*262]};
+function treffer(){if(schutz>0||einhorn>0)return;serie=0;
  if(stufe===DISCO){schutz=1.1;wackel=.25;vib(60);ton(900,.25,'sawtooth',.05,200);
-  const vomTanz=objekte.some(o=>o.typ==='moonwalk'&&Math.abs(o.x-dist-PX)<32);
-  if(stand.platten.length<GENUG&&hierNeu.length){const x=hierNeu.pop();stand.platten=stand.platten.filter(p=>p!==x);sichern();sage('Kratzer! Platte weg.')}else sage(vomTanz?'Rückwärts überrollt!':'Autsch, der Bass!');return}
+  if(stand.platten.length<GENUG&&hierNeu.length){const x=hierNeu.pop();stand.platten=stand.platten.filter(p=>p!==x);sichern();sage(reihum(KRATZER))}else sage(reihum(DISCOAUA[grund]||DISCOAUA.sonst));return}
  if(schild){schild=false;schutz=1.4;funken(dist+PX,y+35,30,'#fff8e6');ton(200,.2,'triangle',.09,120);vib(40);sage('Zum Glück ein dickes Buch!',2);return}
- herz--;treffers++;schutz=.95;wackel=.3;vib(80);ton(300,.3,'sawtooth',.07,70);sage(pick(AUTSCH));
+ herz--;treffers++;schutz=.95;wackel=.3;vib(80);ton(300,.3,'sawtooth',.07,70);sage(reihum(AUTSCH));
  if(herz<=0){zustand='aus';tode++;
   if(stufe===PLUTO){const m=Math.floor(dist/50),neu=m>stand.rekord;if(neu){stand.rekord=m;sichern()}
    karte(neu?'Rekord!':'Plumps!',m+' Meter für Plutos Ehre.\n'+(neu?'Pluto ist gerührt.':'Bestwert: '+stand.rekord+' Meter')+outfitNews(),'Nochmal!',()=>starte(PLUTO),{zwei:'Zur Planetenkarte'})}
@@ -289,16 +305,20 @@ function schritt(dt){
  if(dist>=L.l&&stufe===NEPTUN&&!(boss&&boss.weg>2.6)){if(!boss)bossStart();bossSchritt(dt)}
  else if(dist>=L.l&&stufe===DISCO){dist=L.l;zustand='beam';endeT=0;objekte=[];einhorn=0;blaseT=0;return}
  else if(dist>=L.l){if(boss)boss=null;else dist=L.l;zustand='finale';einhorn=0;objekte=[];$('halt').hidden=true;if(stufe===NEPTUN){blase='Mein Baby!';blaseT=3}else sage('Geschafft!',2);fanfare();vib([60,60,60]);return}
+ // Licht aus in der Disco
+ dunkel-=dt;if(stufe===DISCO&&dist/L.l>[.27,.66,9][dunkelNr]){dunkelNr++;dunkel=3.4;sage(dunkelNr===1?'Wer hat das Licht aus?':'Schon wieder dunkel!',1.6);ton(400,.5,'sawtooth',.05,60)}
+ // Vorbeischwebende Gäste am Himmel
+ if(gast){gast.x-=dt*46;if(gast.x<-60)gast=null}else if((gastT-=dt)<0&&stufe<DISCO&&!boss){gastT=7;gast={typ:reihum(GAESTE),x:W+50,y:B*rnd(.42,.55),r:Math.random()*6}}
  // Bewegliches
  for(const o of objekte){o.alt=o.h;
   if(o.typ==='springer')o.h=Math.abs(Math.sin(t*2.7+o.r*9))*88;
-  else if(o.typ==='moonwalk'){if(o.x-dist<W+10){if(!o.da){o.da=1;ton(1250,.09,'square',.035,1700);ton(1250,.12,'square',.035,1900,.13)}o.x-=dt*85*(1+.7*Math.sin(t*7+o.r*9))}}
+  else if(o.typ==='moonwalk'){if(o.x-dist<W+10){if(!o.da){o.da=1;ton(1250,.09,'square',.035,1700);ton(1250,.12,'square',.035,1900,.13)}o.x-=dt*130*(1+.7*Math.sin(t*7+o.r*9))}}
   else if(o.typ==='ring')o.h=o.h0+Math.sin(t*1.9+o.r*9)*17;
   else if(o.typ==='komet'&&!o.da&&o.x-px<205){o.da=1;wackel=.12;funken(o.x,10,16,'#ffb347');ton(110,.25,'sawtooth',.06,45)}}
  // Springen (vy positiv = nach oben)
  if(boden)luft=0;else luft+=dt;
  if(puffer>0){if(boden||(luft<.09&&spruenge===0)){vy=640;spruenge=1;boden=false;puffer=0;ton(330,.14,'square',.04,660)}
-  else if(spruenge<2||fluegel>0){vy=fluegel>0?470:L.g<1?400:560;spruenge=2;puffer=0;ton(500,.16,'square',.04,1000);funken(px,y,10);if(Math.random()<.25)sage(pick(SPRUECHE))}}
+  else if(spruenge<2||fluegel>0){vy=fluegel>0?470:L.g<1?400:560;spruenge=2;puffer=0;ton(500,.16,'square',.04,1000);funken(px,y,10);if(Math.random()<.25)sage(reihum(SPRUECHE))}}
  const alt=y;if(y>B*.45)vy=Math.min(vy,0);vy-=GRAV*L.g*dt;y+=vy*dt;boden=false;
  let krater=false;for(const o of objekte)if(o.typ==='krater'&&Math.abs(px-o.x)<o.w/2-9)krater=true;
  if(vy<=0)for(const o of objekte)if((o.typ==='platt'||o.typ==='ring')&&Math.abs(px-o.x)<o.w/2+10&&alt>=o.alt-3&&y<=o.h+(o.typ==='ring'?1.5:0)){y=o.h;vy=0;boden=true;spruenge=0}
@@ -309,13 +329,15 @@ function schritt(dt){
  for(const o of objekte){if(o.weg||zustand!=='lauf')continue;const dx=Math.abs(px-o.x);
   if(o.typ==='mutter'){if(dx<o.w/2-12&&y+58>o.h+6){einsaugen(o);return}continue}
   if(o.typ==='stern'||o.typ==='platte'||o.typ==='horn'||o.typ==='buch'||o.typ==='futter'){if(dx<o.w/2+20&&y<o.h+o.hh/2+4&&y+58>o.h-o.hh/2){o.weg=1;
-    if(o.typ==='stern'){punkte++;ton(880,.09,'triangle',.06,1320);funken(o.x,o.h,4,'#ffe14d')}
+    if(o.typ==='stern'){punkte++;zaehleSerie();ton(880,.09,'triangle',.06,1320);funken(o.x,o.h,4,'#ffe14d')}
     else if(o.typ==='buch')lies(o);
     else if(o.typ==='platte')nimmPlatte(o);
     else if(o.typ==='futter'){wuerfe.push({x:o.x-dist,y:B-o.h,t:0,nr:o.nr});ton(660,.12,'triangle',.07,990);vib(30)}
-    else{einhorn=5;sage(pick(EINHORNRUF),2);fanfare();vib(50);funken(o.x,o.h,30)}}}
-  else if(o.typ==='stein'||o.typ==='baum'||o.typ==='ufo'||o.typ==='springer'||o.typ==='tinte'||o.typ==='blatt'||o.typ==='box'||o.typ==='moonwalk'||(o.typ==='komet'&&o.da)){if(dx<o.w/2+10&&y<o.h+o.hh-6&&y+48>o.h+4){
-    if(einhorn>0){o.weg=1;punkte+=3;funken(o.x,o.h+20,22);ton(160,.2,'square',.06,600)}else treffer()}}}
+    else{einhorn=5;sage(reihum(EINHORNRUF),2);fanfare();vib(50);funken(o.x,o.h,30)}}}
+  else if(o.typ==='stein'||o.typ==='baum'||o.typ==='ufo'||o.typ==='springer'||o.typ==='tinte'||o.typ==='blatt'||o.typ==='box'||o.typ==='riese'||o.typ==='moonwalk'||(o.typ==='komet'&&o.da)){if(dx<o.w/2+10&&y<o.h+o.hh-6&&y+48>o.h+4){
+    if(einhorn>0){o.weg=1;punkte+=3;funken(o.x,o.h+20,22);ton(160,.2,'square',.06,600)}else{grund=o.typ;treffer()}}}
+  else if(o.typ==='pilz'){if(vy<0&&dx<o.w/2+8&&y<30&&alt>=8){y=28;vy=870;spruenge=1;boden=false;o.q=.35;ton(180,.28,'sine',.1,760);vib(25)}if(o.q>0)o.q-=dt}
+  else if(o.typ==='kugel'){const [kx,kh]=kugelOrt(o),a=Math.max(0,Math.abs(px-kx)-17),b=Math.max(0,kh-y-50,y+4-kh);if(a*a+b*b<21*21){grund='kugel';treffer()}}}
  objekte=objekte.filter(o=>{if(o.weg)return false;if(o.x+o.w/2>dist-160)return true;if(o.typ==='stern')verpasst++;return false});erzeuge();
 }
 
@@ -406,6 +428,13 @@ function moonwalker(x,yy,r){const a=t*7+r*9,s=Math.sin(a),S='#14141d',haut='#a87
  linie([[3,-50],[17,-54],[14,-67]],S,5);
  g.fillStyle='#0b0b10';g.beginPath();g.ellipse(6,-68,14,3,.08,0,7);g.fill();g.beginPath();g.moveTo(-3,-68);g.lineTo(-1,-79);g.quadraticCurveTo(6,-76,13,-79);g.lineTo(14,-67);g.fill();linie([[-2,-70.5],[13.5,-69.5]],'#f4f4ff',2.6);
  kreis(14,-68,4,'#fff');for(let i=0;i<3;i++)if(Math.sin(t*13+i*2)>.2)stern(12+i*5,-73+i*4,2.6,'#dff3ff');g.restore()}
+function discokugel(x,yy,q){kreis(x,yy,q,'#aab4e8');g.save();g.beginPath();g.arc(x,yy,q,0,7);g.clip();for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){g.globalAlpha=.4+.6*Math.abs(Math.sin(i*2.3+j*1.7+t*4));g.fillStyle=(i+j)%3?'#fff':REGEN[(i+j+12)%6];g.fillRect(x+i*q*.27+(t*q*.27)%(q*.27),yy+j*q*.27,q*.23,q*.23)}g.restore();g.globalAlpha=1;stern(x-q*.35,yy-q*.4,q*.28,'#fff')}
+function maleGast(){const {typ,x,y:h,r}=gast,yy=h+Math.sin(t*1.6+r)*9;g.save();g.translate(x,yy);
+ if(typ==='tee'){g.rotate(Math.sin(t*1.1+r)*.3);g.strokeStyle='#f4f6ff';g.lineWidth=5;g.beginPath();g.arc(20,0,11,-1.3,1.3);g.stroke();linie([[-16,3],[-28,-3],[-31,-12]],'#f4f6ff',7);oval(0,0,21,17,'#f4f6ff');oval(0,-16,10,4,'#cfd8ff');kreis(0,-21,3.5,'#4a78f0');for(const [a,b] of [[-8,0],[2,5],[9,-4]]){kreis(a,b,3.4,'#4a78f0');kreis(a,b,1.3,'#ffe14d')}g.globalAlpha=.5;linie([[-32,-17],[-29,-24+Math.sin(t*4)*2],[-33,-31]],'#fff',2.5)}
+ else if(typ==='eule'){const f=Math.sin(t*9)*13;oval(-15,-2-f*.4,17,7,'#8a6242',.3+f*.03);oval(15,-2-f*.4,17,7,'#8a6242',-.3-f*.03);oval(0,0,13,17,'#a87b52');oval(0,5,8,10,'#e9d3b0');kreis(-5,-8,5.5,'#fff');kreis(5,-8,5.5,'#fff');kreis(-5,-8,2.6,'#22180f');kreis(5,-8,2.6,'#22180f');g.fillStyle='#ffb020';g.fillRect(-2,-5,4,5);g.fillStyle='#fff6df';g.fillRect(-13,18,26,16);linie([[-12,19],[0,27],[12,19]],'#c9b58c',1.5);kreis(0,27,3.4,'#c4202f')}
+ else if(typ==='kuh'){g.rotate(t*.35+r);for(const a of [-13,-6,8,14])linie([[a,6],[a+2,20]],'#fff',5);oval(0,0,22,13,'#fff');oval(-6,-3,7,5,'#222');oval(9,3,6,4,'#222');oval(-2,12,5,3.5,'#ffb3c6');oval(-26,-7,9,8,'#fff');oval(-31,-4,5,5,'#ffb3c6');kreis(-27,-9,1.8,'#111');g.strokeStyle='#ffffffb0';g.lineWidth=1.8;g.fillStyle='#bfe8ff30';g.beginPath();g.arc(-27,-6,15,0,7);g.fill();g.stroke()}
+ else{const f=Math.sin(t*8)*.45;for(const e of [-1,1]){g.save();g.scale(e,1);g.rotate(-.25-f);g.fillStyle='#c4452d';g.fillRect(0,-11,25,22);g.fillStyle='#fffaf0';g.fillRect(1,-9,22,18);g.fillStyle='#b3a58c';for(let j=0;j<3;j++)g.fillRect(5,-5+j*5,14,1.4);g.restore()}}
+ g.restore();g.globalAlpha=1}
 function discoHinten(){const v=g.createLinearGradient(0,0,0,B);v.addColorStop(0,'#14052b');v.addColorStop(1,'#5a1690');g.fillStyle=v;g.fillRect(-90,-90,W+180,B+90);
  for(let i=-1;i<W/130+1;i++){const x=i*130-(dist*.12)%130+40;kreis(x,B*.62,33,'#8f6fd1');kreis(x,B*.62,27,'#0a0620');for(let j=0;j<4;j++)kreis(x-14+j*10,B*.62-12+(j*37+i*13)%25,1.3,'#fff')}
  const bx=W*.5,by=B*.27;for(let i=0;i<6;i++){const a=.45+i*.45+Math.sin(t*.9+i)*.22;g.globalAlpha=.17;g.fillStyle=REGEN[i];g.beginPath();g.moveTo(bx,by);g.lineTo(bx+Math.cos(a-.09)*B*1.2,by+Math.sin(a-.09)*B*1.2);g.lineTo(bx+Math.cos(a+.09)*B*1.2,by+Math.sin(a+.09)*B*1.2);g.fill()}g.globalAlpha=1;
@@ -434,7 +463,7 @@ function male(){
  for(let i=0;i<60;i++){const x=((i*137.5-dist*(.02+i%3*.015))%(W+20)+W+20)%(W+20)-10,yy=(i*71.3)%(B*.75);g.globalAlpha=.35+.35*Math.sin(t*2+i);kreis(x,yy,i%7?1.2:2.2,'#fff')}g.globalAlpha=1;
  if(stufe<PLUTO&&!(stufe===NEPTUN&&(zustand==='finale'||zustand==='fertig'))){const f=Math.min(1,dist/P.l);himmelsplanet(stufe+1,W*(.86-f*.2),B*.40,28+f*34)}
  g.globalAlpha=.45;for(const [e,h,q] of [[.15,75,.011],[.35,38,.017]]){g.fillStyle=cb;g.beginPath();g.moveTo(-63,B+5);for(let x=-63;x<=W+72;x+=9){const w=(x+dist*e)*q;g.lineTo(x,B-h-Math.sin(w)*h*.35-Math.sin(w*2.3)*h*.2)}g.lineTo(W+72,B+5);g.fill()}g.globalAlpha=1;
- if(stufe===DISCO)discoHinten();
+ if(stufe===DISCO)discoHinten();else if(gast&&zustand==='lauf')maleGast();
  // Boden
  g.fillStyle=cb;g.fillRect(-90,B,W+180,H-B+90);g.fillStyle=ck;g.fillRect(-90,B,W+180,9);
  for(let i=Math.floor(dist/90)-1;i<(dist+W)/90+1;i++){const r=Math.abs(Math.sin(i*91.7));oval(i*90-dist,B+30+r*(H-B-45),12+r*20,4+r*6,'#0000001f')}
@@ -446,9 +475,14 @@ function male(){
   if(o.typ==='springer'){const d=1-Math.min(1,o.h/30)*.18;oval(x,B+4,18-o.h*.08,4,'#0003');g.save();g.translate(x,yy);g.scale(2-d,d);linie([[-9,-4],[-14,0]],'#c22f7d',6);linie([[9,-4],[14,0]],'#c22f7d',6);oval(0,-16,17,15,'#ff5fa2');linie([[-7,-28],[-10,-37]],'#ff5fa2',3);linie([[7,-28],[10,-37]],'#ff5fa2',3);kreis(-10,-38,3.4,'#ffe14d');kreis(10,-38,3.4,'#ffe14d');kreis(-6,-19,5,'#fff');kreis(6,-19,5,'#fff');kreis(-7,-18,2.4,'#111');kreis(5,-18,2.4,'#111');oval(-1,-9,5,2.6,'#5c0f38');g.restore();continue}
   if(o.typ==='ring'){g.strokeStyle='#8c6a2c';g.lineWidth=13;g.beginPath();g.ellipse(x,yy+9,o.w/2-4,7,0,0,7);g.stroke();g.strokeStyle='#ffe7a3';g.lineWidth=8;g.beginPath();g.ellipse(x,yy+6,o.w/2-4,6,0,0,7);g.stroke();continue}
   if(o.typ==='mutter'){mutterschiff(x,yy);continue}
+  if(o.typ==='pilz'){const q=o.q>0?Math.sin(o.q*18)*.35:0;g.save();g.translate(x,B+1);g.scale(1+q*.5,1-q);linie([[0,0],[0,-12]],'#ffe9cf',15);g.fillStyle='#ff4f6d';g.beginPath();g.moveTo(-26,-10);g.quadraticCurveTo(-24,-34,0,-34);g.quadraticCurveTo(24,-34,26,-10);g.fill();kreis(-11,-20,4.5,'#fff');kreis(5,-26,4,'#fff');kreis(15,-16,3.2,'#fff');kreis(-4,-5,1.6,'#2b1a1a');kreis(4,-5,1.6,'#2b1a1a');g.restore();
+   g.globalAlpha=.55+.45*Math.sin(t*6);linie([[x-8,B-46],[x,B-54],[x+8,B-46]],'#fff',3);g.globalAlpha=1;continue}
+  if(o.typ==='riese'){const n=Math.round(o.hh/29),F=['#6a5575','#7f6a8b','#5b4867'];for(let i=0;i<n;i++){const m=19-i*(8/n),w=Math.sin(t*2+i*.8+o.r*9)*i*.7,h=o.hh/n;g.fillStyle=F[i%3];g.beginPath();g.ellipse(x+w,B-h*(i+.5)+1,m,h*.58,0,0,7);g.fill();g.strokeStyle='#0002';g.lineWidth=1.5;g.stroke()}
+   const w=Math.sin(t*2+(n-1)*.8+o.r*9)*(n-1)*.7,ky=B-o.hh+15;kreis(x+w-5,ky,4,'#fff');kreis(x+w+5,ky,4,'#fff');kreis(x+w-6,ky+.5,2,'#111');kreis(x+w+4,ky+.5,2,'#111');linie([[x+w-4,ky+8],[x+w+3,ky+8]],'#2a1d30',2);continue}
+  if(o.typ==='kugel'){const [kx,kh]=kugelOrt(o),bx=kx-dist,by=B-kh;linie([[x,B-326],[x,-90]],'#8f9ad0',2);linie([[x,B-326],[bx,by]],'#c9d2ff',2.5);kreis(x,B-326,5,'#c9d2ff');oval(bx,B+5,22,4,'#0006');oval(bx,by,34,34,'#ffffff1c');discokugel(bx,by,22);continue}
   if(o.typ==='moonwalk'){moonwalker(x,yy,o.r);if(x<W-50&&x>PX+90)sprech(x-34,yy-92,'Hii-hii!');continue}
   if(o.typ==='platte'){oval(x,yy,25,25,'#ff5fd233');malePlatte(x,yy+Math.sin(t*4+o.r*9)*3,18,REGEN[(o.r*6)|0]);continue}
-  if(o.typ==='box'){const p=1+Math.max(0,Math.sin(t*12.5))*.06;g.save();g.translate(x,B);g.scale(p,p);g.fillStyle='#0f0f1a';g.fillRect(-19,-o.hh-2,38,o.hh+2);g.strokeStyle='#ff5fd2';g.lineWidth=2;g.strokeRect(-18,-o.hh-1,36,o.hh);for(let i=0;i<(o.hh>40?2:1);i++){kreis(0,-17-i*26,12,'#3b3b58');kreis(0,-17-i*26,8*p,'#15151f');kreis(0,-17-i*26,3.4,'#ff5fd2')}g.restore();continue}
+  if(o.typ==='box'){const p=1+Math.max(0,Math.sin(t*12.5))*.06;g.save();g.translate(x,B);g.scale(p,p);g.fillStyle='#0f0f1a';g.fillRect(-19,-o.hh-2,38,o.hh+2);g.strokeStyle='#ff5fd2';g.lineWidth=2;g.strokeRect(-18,-o.hh-1,36,o.hh);for(let i=0;i<Math.round((o.hh-10)/26);i++){kreis(0,-17-i*26,12,'#3b3b58');kreis(0,-17-i*26,8*p,'#15151f');kreis(0,-17-i*26,3.4,'#ff5fd2')}g.restore();continue}
   if(o.typ==='tinte'){oval(x,yy+1,20,5,'#1a1030');oval(x,yy-9,16,14,'#6a35bd');oval(x-9,yy-20,5,6,'#6a35bd');oval(x+8,yy-23,4,6,'#6a35bd');kreis(x-5,yy-12,3.6,'#fff');kreis(x+5,yy-12,3.6,'#fff');kreis(x-6,yy-11,1.8,'#000');kreis(x+4,yy-11,1.8,'#000');oval(x-8,yy-19,2,3,'#7a62c9');continue}
   if(o.typ==='blatt'){g.save();g.translate(x,yy-13+Math.sin(t*6+o.r*9)*3);g.rotate(Math.sin(t*7+o.r*9)*.25);g.fillStyle='#fffaf0';g.fillRect(-20,-13,40,26);g.fillStyle='#b3a58c';for(let j=0;j<4;j++)g.fillRect(-15,-8+j*5,j===3?16:30,1.8);linie([[-6,-16],[6,-10]],'#d6263c',2.5);linie([[6,-16],[-6,-10]],'#d6263c',2.5);g.restore();continue}
   if(o.typ==='futter'){oval(x,yy,29,29,'#ffe14d33');zeigBuch(x,yy,BUECHER[o.nr].f,1,Math.sin(t*4)*.15);continue}
@@ -477,6 +511,7 @@ function male(){
   if(schild)for(let i=0;i<7;i++){const a=t*2+i*Math.PI*2/7;g.save();g.translate(PX+5+Math.cos(a)*46,fuss-36+Math.sin(a)*46);g.rotate(a);g.fillStyle='#fffaf0';g.fillRect(-6,-8,12,16);g.fillStyle='#b3a58c';for(let j=0;j<3;j++)g.fillRect(-4,-5+j*4,8,1.3);g.restore()}
   if(magnet>0)for(let i=0;i<2;i++){const q=(t*.9+i*.5)%1;g.globalAlpha=q*.7;g.strokeStyle='#d3bcff';g.lineWidth=2.5;g.beginPath();g.ellipse(PX+5,fuss-32,(1-q)*100+18,(1-q)*42+8,-.2,0,7);g.stroke()}g.globalAlpha=1;
   let r=0;for(const [v,b] of [[fluegel,0],[magnet,2]])if(v>0){linie([[PX-24,fuss+16+r],[PX+24,fuss+16+r]],'#0005',6);linie([[PX-24,fuss+16+r],[PX-24+48*v/BUECHER[b].z,fuss+16+r]],BUECHER[b].f,4);r+=9}}
+ if(stufe===DISCO&&dunkel>0){const v=g.createRadialGradient(PX+105,B-75,95,PX+105,B-75,285);v.addColorStop(0,'#05000f00');v.addColorStop(1,'#05000ff2');g.globalAlpha=Math.max(0,Math.min(1,dunkel*2.5,(3.4-dunkel)*2.5));g.fillStyle=v;g.fillRect(-90,-90,W+180,H+180);g.globalAlpha=1}
  for(const p of teile){g.globalAlpha=Math.min(1,p.l*2);kreis(p.x-dist,B-p.y,p.r,p.f)}g.globalAlpha=1;
  if(blaseT>0&&zustand!=='fertig')sprech(PX+18,fuss-(ein?100:92),blase);
  if(zustand==='beam'&&endeT>.15){const x=Math.min(W-82,PX+250)-100;sprech(x,B-172,endeT<1.5?'Neigh-ce Platten!':'Auf Wiehersehen!')}
