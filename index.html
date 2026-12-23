@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Marsdita">
 <meta property="og:description" content="Ein Reh. Eine Mission. Baby Neptun wartet!">
-<meta name="claude:search" content="Jump-and-Run-Spiel fürs Handy mit fünf Planeten-Leveln, einem hungrigen Bücherwurm als Endgegner und Endlosmodus auf Pluto. Man tippt, um ein Reh mit Raumhelm über Hindernisse hüpfen zu lassen. Ein Horn macht es kurz zum Regenbogen-Einhorn, Bücher geben Superkräfte. Bunter Endless-Runner im Cartoon-Stil.">
+<meta name="claude:search" content="Jump-and-Run-Spiel fürs Handy mit fünf Planeten-Leveln, einem hungrigen Bücherwurm als Endgegner und Endlosmodus auf Pluto. Man tippt, um ein Reh mit Raumhelm über Hindernisse hüpfen zu lassen. Ein Horn macht es kurz zum Regenbogen-Einhorn, Bücher geben Superkräfte, Erfolge schalten Outfits frei. Bunter Endless-Runner im Cartoon-Stil.">
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:#2a0f2e;overscroll-behavior:none}
@@ -27,23 +27,28 @@ h1{text-wrap:balance;font-size:clamp(44px,15vw,76px);line-height:1;letter-spacin
 .ende h1{font-size:clamp(34px,10.5vw,58px)}
 #text{max-width:21em;white-space:pre-line;text-shadow:0 1px 5px #000a}
 #los{pointer-events:auto;margin-top:24px;border:0;border-radius:99px;padding:15px 34px;background:#ff5fa2;color:#30051a;font:inherit;font-size:21px;font-weight:800;box-shadow:0 5px 0 #a02360}
-#zwei{pointer-events:auto;margin-top:16px;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#0006;color:#fff;font:inherit}
+#reihe{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#zwei,#drei{pointer-events:auto;margin-top:16px;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#0006;color:#fff;font:inherit}
 #planeten{display:grid;grid-template-columns:repeat(3,92px);gap:12px 10px;margin-top:20px}
-#planeten[hidden],#zwei[hidden]{display:none}
+#planeten[hidden],#zwei[hidden],#drei[hidden]{display:none}
 #planeten button{pointer-events:auto;border:0;background:none;color:#fff;font:inherit;font-size:15px;line-height:1.25;padding:0;text-shadow:0 1px 5px #000a}
 #planeten b{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 4px;border-radius:50%;box-shadow:inset -8px -8px 0 #0003;font-size:22px}
 #planeten button:disabled{opacity:.6}#planeten button:disabled b{filter:grayscale(.8) brightness(.6)}
 #planeten small{display:block;height:19px;font-size:13px}
+#planeten.kleider{grid-template-columns:repeat(3,100px);gap:8px}
+#planeten.kleider button{border-radius:14px;padding:4px 2px 6px;background:#ffffff14}#planeten.kleider button.an{background:#ff5fa2;color:#30051a;text-shadow:none}
+#planeten.kleider button:disabled canvas{filter:brightness(0) opacity(.55)}#planeten canvas{position:static;display:block;width:84px;height:66px;margin:0 auto}
+#planeten.kleider small{height:auto;min-height:17px;font-size:13px;font-weight:400}
 #los:active{transform:translateY(4px);box-shadow:0 1px 0 #a02360}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bib h1{font-size:40px}.bib #text{font-size:16px;line-height:1.35}
-@media (max-height:700px){#karte{padding-top:calc(84px + env(safe-area-inset-top))}h1{font-size:42px;margin-bottom:12px}.ende h1{font-size:34px}#text{font-size:15px}#planeten{margin-top:12px;gap:6px 10px}#planeten b{width:46px;height:46px}#los{margin-top:12px;padding:11px 30px}#zwei{margin-top:12px}}
-@media (max-height:480px){#karte{padding-top:58px}h1{font-size:34px;margin-bottom:4px}#text{font-size:15px;max-width:44em}#los{margin-top:8px;padding:9px 28px}#zwei{margin-top:8px}#planeten{grid-template-columns:repeat(6,92px);margin-top:8px}#planeten b{width:44px;height:44px}}
+@media (max-height:700px){#karte{padding-top:calc(84px + env(safe-area-inset-top))}h1{font-size:42px;margin-bottom:12px}.ende h1{font-size:34px}#text{font-size:15px}#planeten{margin-top:12px;gap:6px 10px}#planeten b{width:46px;height:46px}#los{margin-top:12px;padding:11px 30px}#zwei,#drei{margin-top:12px}}
+@media (max-height:480px){#karte{padding-top:58px}h1{font-size:34px;margin-bottom:4px}#text{font-size:15px;max-width:44em}#los{margin-top:8px;padding:9px 28px}#zwei,#drei{margin-top:8px}#planeten.kleider{grid-template-columns:repeat(9,74px);gap:4px}#planeten.kleider button{font-size:13px}#planeten.kleider canvas{width:70px;height:55px}#planeten{grid-template-columns:repeat(6,92px);margin-top:8px}#planeten b{width:44px;height:44px}}
 @media (max-height:480px){.bib h1{font-size:28px}.bib #text{columns:3;max-width:none;width:92vw;font-size:14px}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div class="zeile"><span id="herzen"></span><span id="punkte"></span><button id="halt" aria-label="Pause" hidden>⏸</button><button id="ton" aria-label="Ton an oder aus">🔊</button></div><div id="weg"><div id="fuell"></div></div></div>
-<div id="karte"><h1 id="titel"></h1><p id="text"></p><div id="planeten" hidden></div><button id="los"></button><button id="zwei" hidden></button></div>
+<div id="karte"><h1 id="titel"></h1><p id="text"></p><div id="planeten" hidden></div><button id="los"></button><div id="reihe"><button id="zwei" hidden></button><button id="drei" hidden></button></div></div>
 <script>
 // ====== HIER TEXTE ÄNDERN ======
 const TITEL = 'Marsdita';
@@ -74,6 +79,18 @@ const BUECHER = [
   ['Deer Mr. Darcy','Ein Herz dazu, trotz Vorurteil'],
   ['Ein Sommernachtsreh','Ein verzaubertes Herz dazu'],
   ['Jane Deer','Leser, sie bekam ein Herz dazu']]}];
+// Outfits: frei() sagt, ob es verdient ist; kopf = wird als Einhorn abgesetzt, weil das Horn Platz braucht
+const einhoerner=()=>stand.wertung.reduce((a,b)=>a+b);
+const OUTFITS = [
+ {id:'helm',  n:'Raumhelm',    w:'',                 frei:()=>true},
+ {id:'schal', n:'Zauberschal', w:'Mars schaffen',    frei:()=>stand.frei>=1},
+ {id:'kranz', n:'Elfenkranz',  w:'4 Bücher lesen',   frei:()=>stand.gelesen.length>=4,kopf:1},
+ {id:'krone', n:'Krone',       w:'8 Einhörner',      frei:()=>einhoerner()>=8,kopf:1},
+ {id:'zauber',n:'Zauberhut',   w:'10 Bücher lesen',  frei:()=>stand.gelesen.length>=10,kopf:1},
+ {id:'dad',   n:'Dad-Look',    w:'Neptun schaffen',  frei:()=>stand.frei>=5},
+ {id:'doktor',n:'Doktorhut',   w:'Alle 16 Bücher',   frei:()=>stand.gelesen.length>=TITELZAHL,kopf:1},
+ {id:'cool',  n:'Coole Brille',w:'Pluto: 300 m',     frei:()=>stand.rekord>=300},
+ {id:'bunt',  n:'Regenbogen',  w:'Alle 15 Einhörner',frei:()=>einhoerner()>=15}];
 const TITELZAHL = BUECHER.reduce((n,b)=>n+b.titel.length,0);
 const EINHORNRUF = ['EINHORN-MODUS!','Expecto Patrohorn!'];
 // v = Tempo, l = Länge, lz = Abstand der Hindernisse in Sekunden, g = Schwerkraft, typen = was vorkommt (mehrfach = häufiger)
@@ -91,7 +108,8 @@ const WURMREDE = ['Mjam, Shakespeare!','Etwas trocken, dieser Tolstoi.','Köstli
 const WURMSATT = 'Burps. Danke, Neptunes Dad!';
 // ================================
 
-const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d');
+const $=id=>document.getElementById(id), cv=$('c');
+let g=cv.getContext('2d');
 const REGEN=['#ff5a5f','#ff9f43','#ffe14d','#5fd97a','#4db8ff','#b07cff'];
 const PX=74, GRAV=1900, rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
 let W,H,B,S;
@@ -105,7 +123,7 @@ let boss=null, bossDa=false, wuerfe=[];
 let halb=false, treffers=0, verpasst=0, tode=0, wind=1, losFn=null, zweiFn=null;
 {const e=document.createElement('i');e.style.left='50%';e.style.background='#fff';$('weg').append(e)}
 // Spielstand bleibt im Browser: frei = höchstes offenes Level, wertung = Einhörner je Level, rekord = Pluto-Meter
-let stand={frei:0,wertung:[0,0,0,0,0],rekord:0,gelesen:[]};
+let stand={frei:0,wertung:[0,0,0,0,0],rekord:0,gelesen:[],outfit:'helm',gesehen:['helm']}, probe=null;
 try{stand={...stand,...JSON.parse(localStorage.getItem('marsdita')||'{}')}}catch(e){}
 const sichern=()=>{try{localStorage.setItem('marsdita',JSON.stringify(stand))}catch(e){}};
 
@@ -124,13 +142,22 @@ const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
 // ---------- Ablauf ----------
 const EIN='🦄', wert=n=>EIN.repeat(n)+'·'.repeat(3-n);
 function karte(titel,text,knopf,fn,o={}){$('titel').textContent=titel;$('text').textContent=text;$('los').textContent=knopf;losFn=fn;
- $('zwei').hidden=!o.zwei;$('zwei').textContent=o.zwei||'';zweiFn=o.zweiFn||planetenkarte;$('planeten').hidden=!o.plan;
+ $('zwei').hidden=!o.zwei;$('zwei').textContent=o.zwei||'';zweiFn=o.zweiFn||planetenkarte;$('planeten').hidden=!o.plan;$('planeten').className=o.kleider?'kleider':'';$('drei').hidden=!o.drei;$('drei').textContent=o.drei||'';
  $('karte').className=o.ende?'ende':'';$('karte').hidden=false;$('halt').hidden=true}
 function planetenkarte(){zustand='start';einhorn=0;y=0;objekte=[];teile=[];blaseT=0;stufe=Math.min(stand.frei,PLUTO);dist=0;
  $('planeten').replaceChildren(...PLANETEN.map((p,i)=>{const k=document.createElement('button'),b=document.createElement('b'),sm=document.createElement('small'),zu=i>stand.frei;
   b.style.background=p.p;b.textContent=zu?'🔒':'';sm.textContent=zu?'':i===PLUTO?(stand.rekord?stand.rekord+' m':'endlos'):wert(stand.wertung[i]);
   k.append(b,p.n,sm);k.disabled=zu;k.onclick=()=>{tonAn();starte(i)};return k}));
- karte(TITEL,stand.frei||stand.gelesen.length?'Baby Neptun wartet auf seinen Dad!':START,stand.frei?'Weiter: '+PLANETEN[stufe].n:'Los geht’s!',()=>starte(Math.min(stand.frei,PLUTO)),{plan:true,zwei:stand.gelesen.length?'📚 Bibliothek '+stand.gelesen.length+'/'+TITELZAHL:'',zweiFn:bibliothek})}
+ karte(TITEL,stand.frei||stand.gelesen.length?'Baby Neptun wartet auf seinen Dad!':START,stand.frei?'Weiter: '+PLANETEN[stufe].n:'Los geht’s!',()=>starte(Math.min(stand.frei,PLUTO)),{plan:true,zwei:stand.gelesen.length?'📚 Bibliothek '+stand.gelesen.length+'/'+TITELZAHL:'',zweiFn:bibliothek,drei:stand.frei||stand.gelesen.length?'Garderobe'+(neueOutfits().length?' ('+neueOutfits().length+' neu)':''):''})}
+const traegt=()=>probe||stand.outfit;
+const neueOutfits=()=>OUTFITS.filter(o=>o.frei()&&!stand.gesehen.includes(o.id));
+const outfitNews=()=>{const n=neueOutfits().map(o=>o.n);return n.length?'\n\n'+(n.length>2?n.length+' neue Outfits in der Garderobe!':'Neu in der Garderobe: '+n.join(', ')):''};
+function garderobe(){const neu=neueOutfits().map(o=>o.id);stand.gesehen.push(...neu);sichern();
+ karte('Garderobe','Was zieht ein Reh heute an?','Zurück',planetenkarte,{ende:true,plan:true,kleider:true});
+ $('planeten').replaceChildren(...OUTFITS.map(o=>{const k=document.createElement('button'),c=document.createElement('canvas'),sm=document.createElement('small'),zu=!o.frei();
+  c.width=252;c.height=198;const alt=g;g=c.getContext('2d');g.scale(2.1,2.1);probe=o.id;const bu=buecher;buecher=0;reh(52,88,false,false,false);buecher=bu;probe=null;g=alt;
+  sm.textContent=zu?o.w:neu.includes(o.id)?'neu!':stand.outfit===o.id?'angezogen':'';k.append(c,o.n,sm);k.disabled=zu;if(stand.outfit===o.id)k.className='an';
+  k.onclick=()=>{stand.outfit=o.id;sichern();ton(660,.12,'triangle',.06,990);garderobe()};return k}))}
 function bibliothek(){const n=stand.gelesen.length;karte('Bibliothek',BUECHER.flatMap(b=>b.titel).map(([x])=>stand.gelesen.includes(x)?x:'? ? ?').join('\n')+'\n\n'+(n<TITELZAHL?n+' von '+TITELZAHL+' gelesen':'Alles gelesen. Summa cum Laufe!'),'Zurück',planetenkarte,{ende:true});$('karte').classList.add('bib')}
 function tonAn(){try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}}
 function sage(s,d=1.5){blase=s;blaseT=d}
@@ -139,6 +166,7 @@ function beginne(st){stufe=st;dist=bossDa?PLANETEN[st].l:halb?PLANETEN[st].l/2:0
  if(tode>=3){schild=true;sage('Ein Trostbuch als Schild!',2.5)}}
 $('los').onclick=()=>{tonAn();$('los').blur();losFn()};
 $('zwei').onclick=()=>{$('zwei').blur();zweiFn()};
+$('drei').onclick=()=>{$('drei').blur();tonAn();garderobe()};
 function pause(){if(zustand!=='lauf')return;zustand='pause';karte('Pause','Kurz grasen.','Weiterhüpfen',()=>{zustand='lauf';$('karte').hidden=true;$('halt').hidden=false},{zwei:'Zur Planetenkarte'})}
 $('halt').onclick=()=>{$('halt').blur();pause()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
@@ -181,12 +209,12 @@ function treffer(){if(schutz>0||einhorn>0)return;
  herz--;treffers++;schutz=.95;wackel=.3;vib(80);ton(300,.3,'sawtooth',.07,70);sage(pick(AUTSCH));
  if(herz<=0){zustand='aus';tode++;
   if(stufe===PLUTO){const m=Math.floor(dist/50),neu=m>stand.rekord;if(neu){stand.rekord=m;sichern()}
-   karte(neu?'Rekord!':'Plumps!',m+' Meter für Plutos Ehre.\n'+(neu?'Pluto ist gerührt.':'Bestwert: '+stand.rekord+' Meter'),'Nochmal!',()=>starte(PLUTO),{zwei:'Zur Planetenkarte'})}
+   karte(neu?'Rekord!':'Plumps!',m+' Meter für Plutos Ehre.\n'+(neu?'Pluto ist gerührt.':'Bestwert: '+stand.rekord+' Meter')+outfitNews(),'Nochmal!',()=>starte(PLUTO),{zwei:'Zur Planetenkarte'})}
   else karte('Plumps!','Rehe fallen immer auf die Hufe.\n'+(bossDa?'Der Bücherwurm hat immer noch Hunger.':halb?'Weiter geht’s ab der Fahne.':'Nochmal von vorn auf dem '+PLANETEN[stufe].n+'.')+(tode===3?'\nDiesmal mit Trostbuch.':''),'Nochmal!',()=>beginne(stufe),{zwei:'Zur Planetenkarte'})}}
 function geschafft(){const n=1+(treffers===0)+(punkte>=.75*(punkte+verpasst)),i=stufe;stand.wertung[i]=Math.max(stand.wertung[i],n);const neu=stand.frei<=i;stand.frei=Math.max(stand.frei,i+1);sichern();
  const info='⭐ '+punkte+'   📚 '+buecher+(buecher===1?' Buch':' Bücher')+' gelesen';
- if(i===NEPTUN)karte(ENDE_TITEL,ENDE+'\n\n'+info+'\n'+EIN+' '+stand.wertung.reduce((a,b)=>a+b)+' von 15 Einhörnern'+(neu?'\n\nPsst: Pluto ist beleidigt und wartet auf dich.':''),'Zu Pluto',()=>starte(PLUTO),{ende:true,zwei:'Zur Planetenkarte'});
- else karte(PLANETEN[i].n+' geschafft!',wert(n)+'\n'+info+(n<3?'\n\n'+(treffers?'Ohne Treffer':'Mit mehr Sternen')+' gibt’s noch ein Einhorn.':'\n\nPerfekt gehüpft!'),'Weiter zum '+PLANETEN[i+1].n,()=>starte(i+1),{zwei:'Zur Planetenkarte'})}
+ if(i===NEPTUN)karte(ENDE_TITEL,ENDE+'\n\n'+info+'\n'+EIN+' '+stand.wertung.reduce((a,b)=>a+b)+' von 15 Einhörnern'+(neu?'\n\nPsst: Pluto ist beleidigt und wartet auf dich.':'')+outfitNews(),'Zu Pluto',()=>starte(PLUTO),{ende:true,zwei:'Zur Planetenkarte'});
+ else karte(PLANETEN[i].n+' geschafft!',wert(n)+'\n'+info+(n<3?'\n\n'+(treffers?'Ohne Treffer':'Mit mehr Sternen')+' gibt’s noch ein Einhorn.':'\n\nPerfekt gehüpft!')+outfitNews(),'Weiter zum '+PLANETEN[i+1].n,()=>starte(i+1),{zwei:'Zur Planetenkarte'})}
 
 // ---------- Bücherwurm ----------
 const wurmKopf=()=>{const b=boss,rein=Math.min(1,b.t*1.2),raus=Math.max(0,b.weg-1.7)*2;return [W-72+(1-rein)*190,B-122+Math.sin(b.t*2.6)*9+raus*220]};
@@ -253,18 +281,30 @@ function oval(x,y,a,b,f,w=0){g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,w,0,7
 function linie(p,f,w){g.strokeStyle=f;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()}
 function stern(x,y,r,f){g.fillStyle=f;g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.48:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
 
+function ziehAn(k,ein){
+ if(ein&&OUTFITS.find(o=>o.id===k)?.kopf)return;
+ const w=Math.sin(t*8)*2;
+ if(k==='schal'){linie([[13,-42],[2,-44+w],[-9,-39-w]],'#a3182b',7);linie([[3,-46.5+w],[2.5,-41+w]],'#ffc93c',2.6);linie([[-4,-44-w*.5],[-5.5,-38.5-w*.5]],'#ffc93c',2.6);linie([[12,-43],[27,-39]],'#a3182b',8);linie([[17.5,-44.5],[16.5,-38.5]],'#ffc93c',2.6);linie([[23.5,-43],[22.5,-37]],'#ffc93c',2.6)}
+ else if(k==='kranz'){linie([[14,-61],[19,-66],[27,-66.5],[33,-62]],'#3f9b4f',3.5);for(const [x,y,c] of [[14,-61,'#ff8fc4'],[19,-66,'#fff'],[25,-68,'#b07cff'],[31,-65,'#ff8fc4']]){for(let i=0;i<5;i++)kreis(x+Math.cos(i*1.257)*2.6,y+Math.sin(i*1.257)*2.6,2,c);kreis(x,y,1.6,'#ffd23f')}}
+ else if(k==='krone'){g.fillStyle='#ffd23f';g.beginPath();g.moveTo(14,-62);g.lineTo(12,-77);g.lineTo(18,-71);g.lineTo(23,-81);g.lineTo(28,-71);g.lineTo(35,-77);g.lineTo(33,-62);g.fill();linie([[14.5,-63],[32.5,-63]],'#d99a12',2.5);kreis(23.5,-67.5,2.2,'#ff3d6e');kreis(17.5,-67,1.5,'#4db8ff');kreis(29.5,-67,1.5,'#4db8ff')}
+ else if(k==='zauber'){g.fillStyle='#5b2fa8';g.beginPath();g.moveTo(13,-64);g.quadraticCurveTo(17,-82,8+w*.5,-94);g.quadraticCurveTo(28,-88,34,-64);g.fill();oval(23.5,-64,18,4,'#6f3cc4',.05);linie([[14,-67],[33,-66.5]],'#ffc93c',2.5);stern(22,-76,4.5,'#ffe14d')}
+ else if(k==='dad'){g.fillStyle='#d6263c';g.beginPath();g.moveTo(21,-40);g.lineTo(26,-38);g.lineTo(27+w*.6,-22);g.lineTo(22+w*.6,-17);g.lineTo(18.5+w*.6,-23);g.fill();linie([[13,-42],[27,-38]],'#fff',4);linie([[20,-31],[25,-29]],'#fff',1.6);linie([[20,-26],[25,-24]],'#fff',1.6);oval(31,-48.6,6,2.8,'#3b1d10',-.35);oval(39,-49,5,2.6,'#3b1d10',.45)}
+ else if(k==='doktor'){g.fillStyle='#1b1b33';g.fillRect(15,-69,18,7);g.beginPath();g.moveTo(5,-70);g.lineTo(24,-77);g.lineTo(43,-70);g.lineTo(24,-63);g.fill();linie([[24,-70],[10,-68],[9.5,-59+w]],'#ffd23f',1.8);kreis(9.5,-58+w,2.4,'#ffd23f')}
+ else if(k==='cool'){g.fillStyle='#14141f';g.beginPath();g.moveTo(21,-62.5);g.lineTo(41,-60);g.lineTo(39.5,-54.5);g.lineTo(34.5,-54.5);g.lineTo(33,-58.5);g.lineTo(30,-53);g.lineTo(23.5,-53.5);g.fill();linie([[22,-61.5],[15,-64]],'#14141f',2.4);linie([[25,-60],[28,-56]],'#ffffffa0',1.5)}}
 function reh(x,yy,ein,lauf,luftig){
  g.save();g.translate(x,yy);if(luftig)g.rotate(Math.max(-.25,Math.min(.25,-vy/2600)));
  const f=ein?'#fff7fd':'#b8713d',dunkel=ein?'#e3c9ea':'#8c4f27',hell=ein?'#ffd9ef':'#f7e3c8',a=lauf?t*15:0;
  const bein=(bx,ph,c)=>{const s=luftig?(bx>0?.8:-.8):lauf?Math.sin(a+ph)*.75:0,kx=bx+s*7,fx=bx+s*15,hoch=luftig?7:lauf?Math.max(0,Math.cos(a+ph))*7:0;linie([[bx,-24],[kx,-13],[fx,-3-hoch]],c,5);linie([[fx,-2.5-hoch],[fx+2,-2.5-hoch]],'#3b2320',5)};
  bein(-11,2,dunkel);bein(13,5,dunkel);
- if(ein)REGEN.forEach((c,i)=>linie([[-19,-33+i],[-29,-36+i*3+Math.sin(t*9+i)*2],[-37,-26+i*3.4+Math.sin(t*9+i)*3]],c,3.4));
+ const kleid=traegt();
+ if(ein||kleid==='bunt')REGEN.forEach((c,i)=>linie([[-19,-33+i],[-29,-36+i*3+Math.sin(t*9+i)*2],[-37,-26+i*3.4+Math.sin(t*9+i)*3]],c,3.4));
  else{oval(-21,-35,5,7,'#fff',-.5)}
  oval(0,-29,21,12.5,f);oval(1,-22,15,5,hell);
  if(!ein)for(const [a1,b1] of [[-12,-34],[-5,-37],[-7,-30],[3,-35],[-14,-28]])kreis(a1,b1,1.9,'#fbeedd');
  bein(-14,0,f);bein(10,3.4,f);
  linie([[14,-33],[21,-50]],f,11);
- if(ein)REGEN.forEach((c,i)=>linie([[17-i*.6,-62+i*5.4],[8-i*.7,-59+i*5.4+Math.sin(t*10+i)*2]],c,5));
+ if(kleid==='zauber'){g.fillStyle='#5b2fa8';g.beginPath();g.moveTo(17,-43);g.quadraticCurveTo(-8,-46,-32,-34+Math.sin(t*7)*3);g.lineTo(-27,-17+Math.sin(t*7+1)*3);g.quadraticCurveTo(-4,-24,15,-30);g.fill();stern(-15,-31,4,'#ffe14d');stern(0,-36,3,'#ffe14d')}
+ if(ein||kleid==='bunt')REGEN.forEach((c,i)=>linie([[17-i*.6,-62+i*5.4],[8-i*.7,-59+i*5.4+Math.sin(t*10+i)*2]],c,5));
  oval(15,-66,4,9,dunkel,-.55);oval(15.5,-65.5,2,6,'#f4a9b8',-.55);
  oval(24,-56,10.5,9,f);oval(33,-52.5,7.5,5.5,hell,.15);kreis(39,-54,2.4,'#3b2320');
  oval(22,-67,4,9,f,-.15);oval(22.3,-66,2,6,'#f4a9b8',-.15);
@@ -273,7 +313,8 @@ function reh(x,yy,ein,lauf,luftig){
  if(fluegel>0||magnet>0||schild||(buecher&&zustand!=='lauf')){g.strokeStyle='#d6263c';g.lineWidth=2;g.fillStyle='#ffffff40';for(const bx of [27.5,37]){g.beginPath();g.arc(bx,-58,bx>30?4:5.4,0,7);g.fill();g.stroke()}linie([[22,-59],[17,-62]],'#d6263c',2)}
  if(fluegel>0&&zustand==='lauf'&&!(fluegel<1.2&&(t*10|0)%2)){const s=Math.sin(t*(luftig?24:9))*10;for(const [q,c] of [[6,'#d9ccb0'],[0,'#fffaf0']]){g.fillStyle=c;g.beginPath();g.moveTo(4+q,-36);g.quadraticCurveTo(-8+q,-62-s,-34+q,-60-s);g.lineTo(-28+q,-42-s*.4);g.quadraticCurveTo(-10+q,-44,4+q,-36);g.fill()}for(let i=0;i<3;i++)linie([[-26+i*3,-55+i*4-s*.8],[-10+i*2,-51+i*4-s*.5]],'#a99b80',1.2)}
  if(ein){g.fillStyle='#ffd23f';g.beginPath();g.moveTo(26,-64);g.lineTo(39,-86);g.lineTo(32,-62);g.fill();linie([[29,-69],[33.5,-67.5]],'#c98a10',1.5);linie([[32,-75],[36,-73.5]],'#c98a10',1.5)}
- else{g.strokeStyle='#ffffffb0';g.lineWidth=1.8;g.fillStyle='#bfe8ff26';g.beginPath();g.arc(26,-59,22,0,7);g.fill();g.stroke();linie([[13,-69],[18,-75]],'#fff',2.6);linie([[12,-41],[29,-37]],'#e9eef7',5)}
+ else if(kleid==='helm'){g.strokeStyle='#ffffffb0';g.lineWidth=1.8;g.fillStyle='#bfe8ff26';g.beginPath();g.arc(26,-59,22,0,7);g.fill();g.stroke();linie([[13,-69],[18,-75]],'#fff',2.6);linie([[12,-41],[29,-37]],'#e9eef7',5)}
+ ziehAn(kleid,ein);
  g.restore()}
 
 function babyNeptun(x,yy){const h=Math.abs(Math.sin(t*5))*12;g.save();g.translate(x,yy-54-h);
