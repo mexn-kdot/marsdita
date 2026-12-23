@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Marsdita">
 <meta property="og:description" content="Ein Reh. Eine Mission. Baby Neptun wartet!">
-<meta name="claude:search" content="Jump-and-Run-Spiel fürs Handy mit fünf Planeten-Leveln, einem hungrigen Bücherwurm als Endgegner und Endlosmodus auf Pluto. Man tippt, um ein Reh mit Raumhelm über Hindernisse hüpfen zu lassen. Ein Horn macht es kurz zum Regenbogen-Einhorn, Bücher geben Superkräfte, Erfolge schalten Outfits frei. Bunter Endless-Runner im Cartoon-Stil.">
+<meta name="claude:search" content="Jump-and-Run-Spiel fürs Handy mit fünf Planeten-Leveln, einem hungrigen Bücherwurm als Endgegner und Endlosmodus auf Pluto. Man tippt, um ein Reh mit Raumhelm über Hindernisse hüpfen zu lassen. Ein Horn macht es kurz zum Regenbogen-Einhorn, Bücher geben Superkräfte, Erfolge schalten Outfits frei. Ein großes Ufo führt in ein Disco-Level mit Schallplatten. Bunter Endless-Runner im Cartoon-Stil.">
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:#2a0f2e;overscroll-behavior:none}
@@ -35,15 +35,15 @@ h1{text-wrap:balance;font-size:clamp(44px,15vw,76px);line-height:1;letter-spacin
 #planeten b{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 4px;border-radius:50%;box-shadow:inset -8px -8px 0 #0003;font-size:22px}
 #planeten button:disabled{opacity:.6}#planeten button:disabled b{filter:grayscale(.8) brightness(.6)}
 #planeten small{display:block;height:19px;font-size:13px}
-#planeten.kleider{grid-template-columns:repeat(3,100px);gap:8px}
-#planeten.kleider button{border-radius:14px;padding:4px 2px 6px;background:#ffffff14}#planeten.kleider button.an{background:#ff5fa2;color:#30051a;text-shadow:none}
-#planeten.kleider button:disabled canvas{filter:brightness(0) opacity(.55)}#planeten canvas{position:static;display:block;width:84px;height:66px;margin:0 auto}
-#planeten.kleider small{height:auto;min-height:17px;font-size:13px;font-weight:400}
+#planeten.kleider{grid-template-columns:repeat(4,78px);gap:7px 5px}
+#planeten.kleider button{font-size:12.5px;border-radius:14px;padding:4px 2px 6px;background:#ffffff14}#planeten.kleider button.an{background:#ff5fa2;color:#30051a;text-shadow:none}
+#planeten.kleider button:disabled canvas{filter:brightness(0) opacity(.55)}#planeten canvas{position:static;display:block;width:74px;height:58px;margin:0 auto}
+#planeten.kleider small{height:auto;min-height:17px;font-size:12px;font-weight:400}
 #los:active{transform:translateY(4px);box-shadow:0 1px 0 #a02360}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bib h1{font-size:40px}.bib #text{font-size:16px;line-height:1.35}
 @media (max-height:700px){#karte{padding-top:calc(84px + env(safe-area-inset-top))}h1{font-size:42px;margin-bottom:12px}.ende h1{font-size:34px}#text{font-size:15px}#planeten{margin-top:12px;gap:6px 10px}#planeten b{width:46px;height:46px}#los{margin-top:12px;padding:11px 30px}#zwei,#drei{margin-top:12px}}
-@media (max-height:480px){#karte{padding-top:58px}h1{font-size:34px;margin-bottom:4px}#text{font-size:15px;max-width:44em}#los{margin-top:8px;padding:9px 28px}#zwei,#drei{margin-top:8px}#planeten.kleider{grid-template-columns:repeat(9,74px);gap:4px}#planeten.kleider button{font-size:13px}#planeten.kleider canvas{width:70px;height:55px}#planeten{grid-template-columns:repeat(6,92px);margin-top:8px}#planeten b{width:44px;height:44px}}
+@media (max-height:480px){#karte{padding-top:58px}h1{font-size:34px;margin-bottom:4px}#text{font-size:15px;max-width:44em}#los{margin-top:8px;padding:9px 28px}#zwei,#drei{margin-top:8px}#planeten.kleider{grid-template-columns:repeat(10,66px);gap:4px}#planeten.kleider button{font-size:12px}#planeten.kleider canvas{width:62px;height:49px}#planeten{grid-template-columns:repeat(6,92px);margin-top:8px}#planeten b{width:44px;height:44px}}
 @media (max-height:480px){.bib h1{font-size:28px}.bib #text{columns:3;max-width:none;width:92vw;font-size:14px}}
 </style></head><body>
 <canvas id="c"></canvas>
@@ -90,7 +90,8 @@ const OUTFITS = [
  {id:'dad',   n:'Dad-Look',    w:'Neptun schaffen',  frei:()=>stand.frei>=5},
  {id:'doktor',n:'Doktorhut',   w:'Alle 16 Bücher',   frei:()=>stand.gelesen.length>=TITELZAHL,kopf:1},
  {id:'cool',  n:'Coole Brille',w:'Pluto: 300 m',     frei:()=>stand.rekord>=300},
- {id:'bunt',  n:'Regenbogen',  w:'Alle 15 Einhörner',frei:()=>einhoerner()>=15}];
+ {id:'bunt',  n:'Regenbogen',  w:'Alle 15 Einhörner',frei:()=>einhoerner()>=15},
+ {id:'pop',   n:'Popstar',     w:'10 Platten im Ufo',frei:()=>stand.platten.length>=GENUG}];
 const TITELZAHL = BUECHER.reduce((n,b)=>n+b.titel.length,0);
 const EINHORNRUF = ['EINHORN-MODUS!','Expecto Patrohorn!'];
 // v = Tempo, l = Länge, lz = Abstand der Hindernisse in Sekunden, g = Schwerkraft, typen = was vorkommt (mehrfach = häufiger)
@@ -100,7 +101,18 @@ const PLANETEN = [
  {n:'Saturn', s:'Von Ring zu Ring, nicht runterfallen!',v:305,l:14500,lz:[.85,1.15],g:1,o:'#1c1b45',u:'#cfa968',b:'#7d6840',k:'#f5e2a4',p:'#ecd08a',typen:['ring','ring','ring','krater','platt','baum','doppel','ufo','springer']},
  {n:'Uranus', s:'Liegt schief und wiegt fast nichts.',v:318,l:15000,lz:[1.15,1.45],g:.7,o:'#0d2c4a',u:'#66c6c4',b:'#2f7f8a',k:'#b9f3ea',p:'#8fe3df',typen:['stein','baum','doppel','krater','ufo','ufo','springer','springer']},
  {n:'Neptun', s:'Kometenregen! Papa kommt trotzdem!',v:335,l:17000,lz:[.82,1.1], g:1,  o:'#0a1145',u:'#4169d8',b:'#233a9c',k:'#8fb2ff',p:'#4a78f0',typen:['komet','komet','komet','doppel','ring','kombi','springer','ufo','baum']},
- {n:'Pluto',  s:'„Ich BIN ein Planet!“ Lauf, so weit du kannst.',v:275,l:1e9,lz:[.82,1.15],g:1,o:'#120f24',u:'#8d7f9e',b:'#5b5068',k:'#e6dcec',p:'#cbb9c9',typen:['stein','baum','doppel','krater','ufo','springer','kombi','ring','komet','platt']}];
+ {n:'Pluto',  s:'„Ich BIN ein Planet!“ Lauf, so weit du kannst.',v:275,l:1e9,lz:[.82,1.15],g:1,o:'#120f24',u:'#8d7f9e',b:'#5b5068',k:'#e6dcec',p:'#cbb9c9',typen:['stein','baum','doppel','krater','ufo','springer','kombi','ring','komet','platt']},
+ {n:'Disco-Ufo',s:'Sammle Schallplatten!',v:285,l:9800,lz:[.95,1.2],g:1,o:'#14052b',u:'#4a1178',b:'#1c0b33',k:'#ff5fd2',p:'#ff5fd2',typen:['box','box','turm','zwei','ufo','platt']}];
+// Extra-Level im großen Ufo (kommt einmal pro Level auf Jupiter bis Neptun vorbei)
+const DISCO=6, GENUG=10; // so viele verschiedene Platten bis zum Popstar-Outfit
+const PLATTEN = [
+ ['Somebody Elk','The 1975 Hufe'],['Love It If We Mars It','The 1975 Hufe'],['About Doe','The 1975 Hufe'],
+ ['Youngbuck','5 Seconds of Saturn'],['She Looks So Deerfect','5 Seconds of Saturn'],['Amneptunesia','5 Seconds of Saturn'],
+ ['Deernamite','BTS: Beyond The Saturn'],['Springbock Day','BTS: Beyond The Saturn'],
+ ['Pink Venus','BLACKHUF'],['How You Like Buck','BLACKHUF'],
+ ['Mähniac','Stray Kitz'],['Saturn-Class','Stray Kitz'],
+ ['Deer Up','TWICE Upon a Reh'],['Super Scheu','NewGreens'],
+ ['Night Grazes','One Deerection'],['Do I Wanna Doe?','Arctic Donkeys']];
 const NEPTUN=4, PLUTO=5;
 // Endgegner auf Neptun: so viele Bücher braucht er, bis er satt ist
 const HUNGER = 5;
@@ -119,11 +131,12 @@ addEventListener('resize',groesse);groesse();
 let zustand='start', dist=0, stufe=0, herz=3, punkte=0, t=0, objekte=[], teile=[], naechstes=0, muster=0;
 let y=0, vy=0, spruenge=0, boden=true, luft=0, puffer=0, einhorn=0, schutz=0, blase='', blaseT=0, banner=0, endeT=0, farben=null, wackel=0;
 let fluegel=0, magnet=0, schild=false, buecher=0, stapel=[], buchBanner=0, buch=null;
+let rueck=null, mutterDa=false, mutterWar=false, sogX=0, blitz=0, outfitT=0, hierNeu=[];
 let boss=null, bossDa=false, wuerfe=[];
 let halb=false, treffers=0, verpasst=0, tode=0, wind=1, losFn=null, zweiFn=null;
 {const e=document.createElement('i');e.style.left='50%';e.style.background='#fff';$('weg').append(e)}
 // Spielstand bleibt im Browser: frei = höchstes offenes Level, wertung = Einhörner je Level, rekord = Pluto-Meter
-let stand={frei:0,wertung:[0,0,0,0,0],rekord:0,gelesen:[],outfit:'helm',gesehen:['helm']}, probe=null;
+let stand={frei:0,wertung:[0,0,0,0,0],rekord:0,gelesen:[],platten:[],outfit:'helm',gesehen:['helm']}, probe=null;
 try{stand={...stand,...JSON.parse(localStorage.getItem('marsdita')||'{}')}}catch(e){}
 const sichern=()=>{try{localStorage.setItem('marsdita',JSON.stringify(stand))}catch(e){}};
 
@@ -134,7 +147,8 @@ const LIED=[0,4,7,4,9,7,4,7, 5,9,12,9,7,4,2,4], BASS=[0,0,9,9,5,5,7,7];
 function musik(){if(!ac||stumm||zustand!=='lauf')return;if(naechsterTon<ac.currentTime)naechsterTon=ac.currentTime+.02;
  while(naechsterTon<ac.currentTime+.12){const w=naechsterTon-ac.currentTime,n=261.6*2**((LIED[takt%16]+stufe*2)/12);
   ton(n*(einhorn>0?2:1),.12,'triangle',.05,n*(einhorn>0?2:1),w);if(takt%2===0){const b=65.4*2**((BASS[(takt>>2)%8]+stufe*2)/12);ton(b*2,.14,'triangle',.07,b*2,w)}
-  takt++;naechsterTon+=einhorn>0?.12:boss?.135:.17}}
+  if(stufe===DISCO){if(takt%4===0)ton(130,.13,'sine',.16,42,w);if(takt%4===2)ton(6000,.04,'square',.012,3000,w)}
+  takt++;naechsterTon+=einhorn>0?.12:boss?.135:stufe===DISCO?.125:.17}}
 const fanfare=()=>[0,4,7,12,7,12].forEach((n,i)=>ton(392*2**(n/12),.2,'square',.05,392*2**(n/12),i*.13));
 $('ton').onclick=()=>{stumm=!stumm;$('ton').textContent=stumm?'🔇':'🔊'};
 const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
@@ -145,10 +159,10 @@ function karte(titel,text,knopf,fn,o={}){$('titel').textContent=titel;$('text').
  $('zwei').hidden=!o.zwei;$('zwei').textContent=o.zwei||'';zweiFn=o.zweiFn||planetenkarte;$('planeten').hidden=!o.plan;$('planeten').className=o.kleider?'kleider':'';$('drei').hidden=!o.drei;$('drei').textContent=o.drei||'';
  $('karte').className=o.ende?'ende':'';$('karte').hidden=false;$('halt').hidden=true}
 function planetenkarte(){zustand='start';einhorn=0;y=0;objekte=[];teile=[];blaseT=0;stufe=Math.min(stand.frei,PLUTO);dist=0;
- $('planeten').replaceChildren(...PLANETEN.map((p,i)=>{const k=document.createElement('button'),b=document.createElement('b'),sm=document.createElement('small'),zu=i>stand.frei;
+ $('planeten').replaceChildren(...PLANETEN.slice(0,DISCO).map((p,i)=>{const k=document.createElement('button'),b=document.createElement('b'),sm=document.createElement('small'),zu=i>stand.frei;
   b.style.background=p.p;b.textContent=zu?'🔒':'';sm.textContent=zu?'':i===PLUTO?(stand.rekord?stand.rekord+' m':'endlos'):wert(stand.wertung[i]);
   k.append(b,p.n,sm);k.disabled=zu;k.onclick=()=>{tonAn();starte(i)};return k}));
- karte(TITEL,stand.frei||stand.gelesen.length?'Baby Neptun wartet auf seinen Dad!':START,stand.frei?'Weiter: '+PLANETEN[stufe].n:'Los geht’s!',()=>starte(Math.min(stand.frei,PLUTO)),{plan:true,zwei:stand.gelesen.length?'📚 Bibliothek '+stand.gelesen.length+'/'+TITELZAHL:'',zweiFn:bibliothek,drei:stand.frei||stand.gelesen.length?'Garderobe'+(neueOutfits().length?' ('+neueOutfits().length+' neu)':''):''})}
+ karte(TITEL,stand.frei||stand.gelesen.length?'Baby Neptun wartet auf seinen Dad!':START,stand.frei?'Weiter: '+PLANETEN[stufe].n:'Los geht’s!',()=>starte(Math.min(stand.frei,PLUTO)),{plan:true,zwei:stand.frei||stand.gelesen.length?'Bücher & Platten':'',zweiFn:bibliothek,drei:stand.frei||stand.gelesen.length?'Garderobe'+(neueOutfits().length?' ('+neueOutfits().length+' neu)':''):''})}
 const traegt=()=>probe||stand.outfit;
 const neueOutfits=()=>OUTFITS.filter(o=>o.frei()&&!stand.gesehen.includes(o.id));
 const outfitNews=()=>{const n=neueOutfits().map(o=>o.n);return n.length?'\n\n'+(n.length>2?n.length+' neue Outfits in der Garderobe!':'Neu in der Garderobe: '+n.join(', ')):''};
@@ -158,11 +172,13 @@ function garderobe(){const neu=neueOutfits().map(o=>o.id);stand.gesehen.push(...
   c.width=252;c.height=198;const alt=g;g=c.getContext('2d');g.scale(2.1,2.1);probe=o.id;const bu=buecher;buecher=0;reh(52,88,false,false,false);buecher=bu;probe=null;g=alt;
   sm.textContent=zu?o.w:neu.includes(o.id)?'neu!':stand.outfit===o.id?'angezogen':'';k.append(c,o.n,sm);k.disabled=zu;if(stand.outfit===o.id)k.className='an';
   k.onclick=()=>{stand.outfit=o.id;sichern();ton(660,.12,'triangle',.06,990);garderobe()};return k}))}
-function bibliothek(){const n=stand.gelesen.length;karte('Bibliothek',BUECHER.flatMap(b=>b.titel).map(([x])=>stand.gelesen.includes(x)?x:'? ? ?').join('\n')+'\n\n'+(n<TITELZAHL?n+' von '+TITELZAHL+' gelesen':'Alles gelesen. Summa cum Laufe!'),'Zurück',planetenkarte,{ende:true});$('karte').classList.add('bib')}
+const liste=(alle,hat)=>alle.map(x=>hat.includes(x)?x:'? ? ?').join('\n');
+function bibliothek(){const n=stand.gelesen.length,m=stand.platten.length;karte('Bücher '+n+'/'+TITELZAHL,liste(BUECHER.flatMap(b=>b.titel).map(x=>x[0]),stand.gelesen)+(n<TITELZAHL?'':'\nSumma cum Laufe!'),'Zurück',planetenkarte,{ende:true,zwei:'Platten '+m+'/'+PLATTEN.length,zweiFn:plattenkiste});$('karte').classList.add('bib')}
+function plattenkiste(){const m=stand.platten.length;karte('Platten '+m+'/'+PLATTEN.length,m?liste(PLATTEN.map(x=>x[0]),stand.platten):'Noch keine Platten.\n\nAb Jupiter fliegt ein großes Ufo vorbei.\nSpring hinein!','Zurück',planetenkarte,{ende:true,zwei:'Bücher '+stand.gelesen.length+'/'+TITELZAHL,zweiFn:bibliothek});$('karte').classList.add('bib')}
 function tonAn(){try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}}
 function sage(s,d=1.5){blase=s;blaseT=d}
-function starte(st){punkte=buecher=treffers=verpasst=tode=0;halb=bossDa=false;beginne(st)}
-function beginne(st){stufe=st;dist=bossDa?PLANETEN[st].l:halb?PLANETEN[st].l/2:0;boss=null;wuerfe=[];herz=3;objekte=[];teile=[];muster=0;naechstes=dist+Math.max(W,440)+60;y=vy=0;boden=true;spruenge=0;einhorn=0;schutz=0;fluegel=magnet=buchBanner=0;schild=false;wind=1;blaseT=0;banner=2.6;endeT=0;zustand='lauf';$('karte').hidden=true;$('halt').hidden=false;
+function starte(st){punkte=buecher=treffers=verpasst=tode=0;halb=bossDa=mutterWar=false;beginne(st)}
+function beginne(st){stufe=st;dist=bossDa?PLANETEN[st].l:halb?PLANETEN[st].l/2:0;boss=null;wuerfe=[];rueck=null;mutterDa=mutterWar;herz=3;objekte=[];teile=[];muster=0;naechstes=dist+Math.max(W,440)+60;y=vy=0;boden=true;spruenge=0;einhorn=0;schutz=0;fluegel=magnet=buchBanner=0;schild=false;wind=1;blaseT=0;banner=2.6;endeT=0;zustand='lauf';$('karte').hidden=true;$('halt').hidden=false;
  if(tode>=3){schild=true;sage('Ein Trostbuch als Schild!',2.5)}}
 $('los').onclick=()=>{tonAn();$('los').blur();losFn()};
 $('zwei').onclick=()=>{$('zwei').blur();zweiFn()};
@@ -185,8 +201,15 @@ function erzeuge(){const L=PLANETEN[stufe];
   const x=naechstes,v=tempo(x);
   const neu=(typ,dx,h,w,hh,nr)=>objekte.push({typ,nr,x:x+dx,h,h0:h,w,hh,r:Math.random()});
   const sterne=(n,von,ab,h)=>{for(let i=0;i<n;i++)neu('stern',von+i*ab,h,24,24)};
+  if(stufe>=1&&stufe<=NEPTUN&&!mutterDa&&x>L.l*.26&&x<L.l*.85){mutterDa=true;neu('mutter',v*.9,128,150,70);naechstes+=v*2.4;continue}
   muster++;let lang=0;const wahl=pick(L.typen);
-  if(muster%15===6)neu('horn',0,52,34,34);
+  if(stufe===DISCO){const gut=(dx,h)=>neu(muster%2?'platte':'stern',dx,h,34,34);
+   if(wahl==='box'){neu('box',0,0,36,34);gut(0,112)}
+   else if(wahl==='turm'){neu('box',0,0,36,58);gut(0,pick([128,165]))}
+   else if(wahl==='zwei'){neu('box',0,0,36,34);neu('box',38,0,36,34);gut(19,150);lang=38}
+   else if(wahl==='ufo'){neu('ufo',0,92,52,26);gut(0,34)}
+   else{neu('platt',60,78,170,12);neu('box',70,0,36,34);gut(30,112);gut(100,112);lang=130}}
+  else if(muster%15===6)neu('horn',0,52,34,34);
   else if(muster%10===0){if(!stapel.length)stapel=[0,1,2,3].sort(()=>Math.random()-.5);neu('buch',0,52,34,34,stapel.pop())}
   else if(wahl==='stein'){neu('stein',0,0,34,30);sterne(3,-42,42,100)}
   else if(wahl==='baum'){neu('baum',0,0,24,52);sterne(1,0,0,112)}
@@ -204,7 +227,19 @@ function funken(x,h,n,f){for(let i=0;i<n;i++)teile.push({x,y:h,vx:rnd(-150,150),
 function lies(o){const b=BUECHER[o.nr],neu=b.titel.filter(x=>!stand.gelesen.includes(x[0])),[titel,text]=pick(neu.length?neu:b.titel);buch={...b,t:titel,s:text};if(neu.length){stand.gelesen.push(titel);sichern()}
  buecher++;buchBanner=2.4;vib(40);[0,5,9,14].forEach((n,i)=>ton(523*2**(n/12),.18,'triangle',.07,523*2**(n/12),i*.08));funken(o.x,o.h,22,'#fff8e6');
  if(buch.k==='fluegel')fluegel=buch.z;else if(buch.k==='magnet')magnet=buch.z;else if(buch.k==='schild')schild=true;else herz=Math.min(3,herz+1)}
+function einsaugen(o){zustand='sog';endeT=0;vy=0;sogX=o.x-dist;mutterWar=true;sage('Huch?!',1.2);ton(200,1.2,'sine',.09,1400);vib([40,40,40,40,80])}
+function discoStart(){rueck={stufe,dist,objekte:objekte.filter(o=>o.typ!=='mutter'),naechstes,muster,halb,herz,verpasst,schild,fluegel,magnet};
+ stufe=DISCO;dist=0;objekte=[];teile=[];muster=0;naechstes=Math.max(W,440)+80;einhorn=fluegel=magnet=0;schild=false;hierNeu=[];outfitT=0;y=150;vy=0;spruenge=1;boden=false;schutz=1;blitz=1;banner=2.6;buchBanner=0;zustand='lauf';fanfare()}
+function zurueck(){({stufe,dist,objekte,naechstes,muster,halb,herz,verpasst,schild,fluegel,magnet}=rueck);rueck=null;teile=[];y=130;vy=0;spruenge=1;boden=false;schutz=2.2;blitz=1;banner=buchBanner=0;zustand='lauf';sage('Das glaubt mir keiner!',2)}
+function nimmPlatte(o){const offen=PLATTEN.filter(p=>!stand.platten.includes(p[0]));vib(30);[0,7,12].forEach((n,i)=>ton(440*2**(n/12),.12,'square',.04,440*2**(n/12),i*.06));funken(o.x,o.h,14);
+ if(!offen.length){punkte+=5;sage('Kenn ich auswendig! +5',1.2);return}
+ const p=pick(offen);stand.platten.push(p[0]);hierNeu.push(p[0]);const n=stand.platten.length;
+ if(n===GENUG){stand.outfit='pop';if(!stand.gesehen.includes('pop'))stand.gesehen.push('pop');buch={t:'Neues Outfit: Popstar!',s:'Schon angezogen. Bühne frei!'};buchBanner=outfitT=3.2;fanfare();vib([60,40,60]);for(let i=0;i<3;i++)funken(dist+PX,y+30,25)}
+ else if(outfitT<=0){buch={t:p[0],s:p[1]+(n<GENUG?'  ·  noch '+(GENUG-n):'')};buchBanner=1.9}
+ sichern()}
 function treffer(){if(schutz>0||einhorn>0)return;
+ if(stufe===DISCO){schutz=1.1;wackel=.25;vib(60);ton(900,.25,'sawtooth',.05,200);
+  if(stand.platten.length<GENUG&&hierNeu.length){const x=hierNeu.pop();stand.platten=stand.platten.filter(p=>p!==x);sichern();sage('Kratzer! Platte weg.')}else sage('Autsch, der Bass!');return}
  if(schild){schild=false;schutz=1.4;funken(dist+PX,y+35,30,'#fff8e6');ton(200,.2,'triangle',.09,120);vib(40);sage('Zum Glück ein dickes Buch!',2);return}
  herz--;treffers++;schutz=.95;wackel=.3;vib(80);ton(300,.3,'sawtooth',.07,70);sage(pick(AUTSCH));
  if(herz<=0){zustand='aus';tode++;
@@ -234,18 +269,23 @@ function bossSchritt(dt){const b=boss;b.t+=dt;b.maul-=dt;b.redeT-=dt;
 
 function schritt(dt){
  if(zustand==='pause')return;
- t+=dt;wackel=Math.max(0,wackel-dt);blaseT-=dt;const L=PLANETEN[stufe];
+ t+=dt;blitz=Math.max(0,blitz-dt*1.6);wackel=Math.max(0,wackel-dt);blaseT-=dt;const L=PLANETEN[stufe];
  for(const p of teile){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=500*dt;p.l-=dt} teile=teile.filter(p=>p.l>0);
  if(zustand==='finale'||zustand==='fertig'){endeT+=dt;vy-=GRAV*dt;y+=vy*dt;if(y<=0){y=0;vy=endeT<9?430:0}
   if(Math.random()<dt*9)funken(dist+rnd(0,W),rnd(120,B*.8),7);
   if(endeT>(stufe===NEPTUN?4:1.5)&&zustand==='finale'){zustand='fertig';geschafft()}return}
+ if(zustand==='sog'){endeT+=dt;if(Math.random()<dt*40)funken(dist+sogX+rnd(-40,40),rnd(0,110),1);if(endeT>1.3)discoStart();return}
+ if(zustand==='beam'){endeT+=dt;if(endeT<2.4){vy-=GRAV*dt;y=Math.max(0,y+vy*dt);if(y===0)vy=0}
+  if(blaseT<=0&&endeT>.7&&endeT<1){sage('Du bist ja ein Pferd!',1.3)}
+  if(endeT>2.4&&endeT-dt<=2.4){ton(1400,1,'sine',.09,150);vib([40,40,80])}if(endeT>2.4&&Math.random()<dt*50)funken(dist+PX+rnd(-25,25),rnd(0,90),1,'#39ff88');if(endeT>3.4)zurueck();return}
  if(zustand!=='lauf')return;
- banner-=dt;buchBanner-=dt;fluegel-=dt;magnet-=dt;schutz-=dt;puffer-=dt;if(einhorn>0){einhorn-=dt;if(einhorn<=0){schutz=1;sage('Wieder Reh. Auch schön.')}}
+ banner-=dt;outfitT-=dt;buchBanner-=dt;fluegel-=dt;magnet-=dt;schutz-=dt;puffer-=dt;if(einhorn>0){einhorn-=dt;if(einhorn<=0){schutz=1;sage('Wieder Reh. Auch schön.')}}
  wind=stufe===1?1+.22*Math.sin(t*1.1):1;
  dist+=tempo(dist)*wind*dt*(einhorn>0?1.2:1);
  const px=dist+PX;
- if(!halb&&stufe!==PLUTO&&px>=L.l/2+PX){halb=true;fanfare();sage('Zwischenstopp!')}
+ if(!halb&&stufe<PLUTO&&px>=L.l/2+PX){halb=true;fanfare();sage('Zwischenstopp!')}
  if(dist>=L.l&&stufe===NEPTUN&&!(boss&&boss.weg>2.6)){if(!boss)bossStart();bossSchritt(dt)}
+ else if(dist>=L.l&&stufe===DISCO){dist=L.l;zustand='beam';endeT=0;objekte=[];einhorn=0;blaseT=0;return}
  else if(dist>=L.l){if(boss)boss=null;else dist=L.l;zustand='finale';einhorn=0;objekte=[];$('halt').hidden=true;if(stufe===NEPTUN){blase='Mein Baby!';blaseT=3}else sage('Geschafft!',2);fanfare();vib([60,60,60]);return}
  // Bewegliches
  for(const o of objekte){o.alt=o.h;
@@ -261,15 +301,17 @@ function schritt(dt){
  if(vy<=0)for(const o of objekte)if((o.typ==='platt'||o.typ==='ring')&&Math.abs(px-o.x)<o.w/2+10&&alt>=o.alt-3&&y<=o.h+(o.typ==='ring'?1.5:0)){y=o.h;vy=0;boden=true;spruenge=0}
  if(y<=0&&alt>-12&&(!krater||einhorn>0)){y=0;vy=0;boden=true;spruenge=0}
  if(y<-70){y=-20;vy=820*Math.sqrt(L.g);spruenge=1;if(schutz<=0)treffer()}
- if(magnet>0)for(const o of objekte)if(o.typ==='stern'&&Math.abs(o.x-px)<240){const q=Math.min(1,dt*9);o.x+=(px-o.x)*q;o.h+=(y+30-o.h)*q}
+ if(magnet>0)for(const o of objekte)if((o.typ==='stern'||o.typ==='platte')&&Math.abs(o.x-px)<240){const q=Math.min(1,dt*9);o.x+=(px-o.x)*q;o.h+=(y+30-o.h)*q}
  // Berührungen
  for(const o of objekte){if(o.weg||zustand!=='lauf')continue;const dx=Math.abs(px-o.x);
-  if(o.typ==='stern'||o.typ==='horn'||o.typ==='buch'||o.typ==='futter'){if(dx<o.w/2+20&&y<o.h+o.hh/2+4&&y+58>o.h-o.hh/2){o.weg=1;
+  if(o.typ==='mutter'){if(dx<o.w/2-12&&y+58>o.h+6){einsaugen(o);return}continue}
+  if(o.typ==='stern'||o.typ==='platte'||o.typ==='horn'||o.typ==='buch'||o.typ==='futter'){if(dx<o.w/2+20&&y<o.h+o.hh/2+4&&y+58>o.h-o.hh/2){o.weg=1;
     if(o.typ==='stern'){punkte++;ton(880,.09,'triangle',.06,1320);funken(o.x,o.h,4,'#ffe14d')}
     else if(o.typ==='buch')lies(o);
+    else if(o.typ==='platte')nimmPlatte(o);
     else if(o.typ==='futter'){wuerfe.push({x:o.x-dist,y:B-o.h,t:0,nr:o.nr});ton(660,.12,'triangle',.07,990);vib(30)}
     else{einhorn=5;sage(pick(EINHORNRUF),2);fanfare();vib(50);funken(o.x,o.h,30)}}}
-  else if(o.typ==='stein'||o.typ==='baum'||o.typ==='ufo'||o.typ==='springer'||o.typ==='tinte'||o.typ==='blatt'||(o.typ==='komet'&&o.da)){if(dx<o.w/2+10&&y<o.h+o.hh-6&&y+48>o.h+4){
+  else if(o.typ==='stein'||o.typ==='baum'||o.typ==='ufo'||o.typ==='springer'||o.typ==='tinte'||o.typ==='blatt'||o.typ==='box'||(o.typ==='komet'&&o.da)){if(dx<o.w/2+10&&y<o.h+o.hh-6&&y+48>o.h+4){
     if(einhorn>0){o.weg=1;punkte+=3;funken(o.x,o.h+20,22);ton(160,.2,'square',.06,600)}else treffer()}}}
  objekte=objekte.filter(o=>{if(o.weg)return false;if(o.x+o.w/2>dist-160)return true;if(o.typ==='stern')verpasst++;return false});erzeuge();
 }
@@ -290,6 +332,9 @@ function ziehAn(k,ein){
  else if(k==='zauber'){g.fillStyle='#5b2fa8';g.beginPath();g.moveTo(13,-64);g.quadraticCurveTo(17,-82,8+w*.5,-94);g.quadraticCurveTo(28,-88,34,-64);g.fill();oval(23.5,-64,18,4,'#6f3cc4',.05);linie([[14,-67],[33,-66.5]],'#ffc93c',2.5);stern(22,-76,4.5,'#ffe14d')}
  else if(k==='dad'){g.fillStyle='#d6263c';g.beginPath();g.moveTo(21,-40);g.lineTo(26,-38);g.lineTo(27+w*.6,-22);g.lineTo(22+w*.6,-17);g.lineTo(18.5+w*.6,-23);g.fill();linie([[13,-42],[27,-38]],'#fff',4);linie([[20,-31],[25,-29]],'#fff',1.6);linie([[20,-26],[25,-24]],'#fff',1.6);oval(31,-48.6,6,2.8,'#3b1d10',-.35);oval(39,-49,5,2.6,'#3b1d10',.45)}
  else if(k==='doktor'){g.fillStyle='#1b1b33';g.fillRect(15,-69,18,7);g.beginPath();g.moveTo(5,-70);g.lineTo(24,-77);g.lineTo(43,-70);g.lineTo(24,-63);g.fill();linie([[24,-70],[10,-68],[9.5,-59+w]],'#ffd23f',1.8);kreis(9.5,-58+w,2.4,'#ffd23f')}
+ else if(k==='pop'){g.fillStyle='#16161f';g.beginPath();g.moveTo(17,-43);g.quadraticCurveTo(4,-43,0,-40);g.lineTo(1,-19);g.lineTo(17,-18);g.lineTo(23,-31);g.fill();linie([[17,-41],[13,-19]],'#c9d2ff',1.6);for(let i=0;i<3;i++)kreis(5,-36+i*6,1.3,'#ffe14d');stern(9,-26,3.6,'#ff5fd2');
+  if(!ein){const h=['#ff5fd2','#c86bff','#ff8fe0'];[[13,-58,9],[16,-64,9],[22,-67.5,8],[28,-67,7],[32,-63.5,5]].forEach(([x,y,q],i)=>kreis(x,y,q*.72,h[i%3]));linie([[29,-68],[34,-60+w*.3]],'#ff5fd2',4)}
+  linie([[19,-59],[21,-50],[33,-46.5]],'#e8ecff',1.6);kreis(34,-46.5,2.6,'#16161f');kreis(19,-58,3.4,'#4db8ff')}
  else if(k==='cool'){g.fillStyle='#14141f';g.beginPath();g.moveTo(21,-62.5);g.lineTo(41,-60);g.lineTo(39.5,-54.5);g.lineTo(34.5,-54.5);g.lineTo(33,-58.5);g.lineTo(30,-53);g.lineTo(23.5,-53.5);g.fill();linie([[22,-61.5],[15,-64]],'#14141f',2.4);linie([[25,-60],[28,-56]],'#ffffffa0',1.5)}}
 function reh(x,yy,ein,lauf,luftig){
  g.save();g.translate(x,yy);if(luftig)g.rotate(Math.max(-.25,Math.min(.25,-vy/2600)));
@@ -341,6 +386,30 @@ function maleWurm(){const b=boss,[hx,hy]=wurmKopf(),dick=25+b.satt*3,fx=hx+48,fy
  for(const w of wuerfe){const q=w.t;zeigBuch(w.x+(hx-14-w.x)*q,w.y+(hy+14-w.y)*q-Math.sin(q*Math.PI)*70,BUECHER[w.nr].f,1-q*.4,q*9)}
  for(let i=0;i<HUNGER;i++){g.globalAlpha=i<b.satt?1:.28;zeigBuch(W/2+(i-(HUNGER-1)/2)*34,134,i<b.satt?BUECHER[i%4].f:'#dfe6ff',.75)}g.globalAlpha=1}
 
+function malePlatte(x,yy,q,f){kreis(x,yy,q,'#0c0c14');g.strokeStyle='#3d3d55';g.lineWidth=.9;for(const e of [.88,.74,.6]){g.beginPath();g.arc(x,yy,q*e,0,7);g.stroke()}
+ const a=t*4;g.strokeStyle='#ffffff70';g.lineWidth=q*.16;for(const o of [0,Math.PI]){g.beginPath();g.arc(x,yy,q*.76,a+o,a+o+.55);g.stroke()}kreis(x,yy,q*.42,f);kreis(x+Math.cos(a)*q*.22,yy+Math.sin(a)*q*.22,q*.09,'#fff');kreis(x,yy,q*.09,'#0c0c14')}
+function mutterschiff(x,yy){const h=yy+Math.sin(t*2.4)*3;
+ const v=g.createLinearGradient(0,h,0,B);v.addColorStop(0,'#ff5fd2aa');v.addColorStop(1,'#7be8ff33');g.fillStyle=v;g.beginPath();g.moveTo(x-34,h-8);g.lineTo(x+34,h-8);g.lineTo(x+62,B);g.lineTo(x-62,B);g.fill();
+ for(let i=0;i<3;i++){const q=(t*.8+i/3)%1;g.globalAlpha=Math.sin(q*Math.PI);linie([[x-13,B-12-q*95],[x,B-25-q*95],[x+13,B-12-q*95]],'#fff',4)}g.globalAlpha=1;
+ kreis(x,h-38,40,'#bfe8ffb0');malePlatte(x,h-50,20,'#ff5fd2');oval(x,h-20,82,21,'#5a3f8c');oval(x,h-25,82,19,'#8f6fd1');oval(x,h-31,56,9,'#b79bf0');
+ for(let i=-3;i<4;i++)kreis(x+i*22,h-19+Math.abs(i)*-1.6,5,REGEN[((i+3+(t*7|0))%6+6)%6])}
+function discoHinten(){const v=g.createLinearGradient(0,0,0,B);v.addColorStop(0,'#14052b');v.addColorStop(1,'#5a1690');g.fillStyle=v;g.fillRect(-90,-90,W+180,B+90);
+ for(let i=-1;i<W/130+1;i++){const x=i*130-(dist*.12)%130+40;kreis(x,B*.62,33,'#8f6fd1');kreis(x,B*.62,27,'#0a0620');for(let j=0;j<4;j++)kreis(x-14+j*10,B*.62-12+(j*37+i*13)%25,1.3,'#fff')}
+ const bx=W*.5,by=B*.27;for(let i=0;i<6;i++){const a=.45+i*.45+Math.sin(t*.9+i)*.22;g.globalAlpha=.17;g.fillStyle=REGEN[i];g.beginPath();g.moveTo(bx,by);g.lineTo(bx+Math.cos(a-.09)*B*1.2,by+Math.sin(a-.09)*B*1.2);g.lineTo(bx+Math.cos(a+.09)*B*1.2,by+Math.sin(a+.09)*B*1.2);g.fill()}g.globalAlpha=1;
+ linie([[bx,-20],[bx,by]],'#c9d2ff',2);kreis(bx,by,30,'#aab4e8');g.save();g.beginPath();g.arc(bx,by,30,0,7);g.clip();for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){g.globalAlpha=.35+.6*Math.abs(Math.sin(i*2.3+j*1.7+t*3));g.fillStyle=(i+j)%3?'#fff':REGEN[(i+j+12)%6];g.fillRect(bx+i*8+(t*8)%8,by+j*8,7,7)}g.restore();g.globalAlpha=1;
+ for(let i=-1;i<W/22+2;i++){const x=i*22-(dist*.35)%22,k=Math.floor((dist*.35)/22)+i,h=14+Math.abs(Math.sin(t*5+k*1.3)*Math.sin(k*.7+t*2))*62;g.fillStyle=REGEN[((k%6)+6)%6]+'66';g.fillRect(x,B-h,17,h)}}
+function discoBoden(){for(let z=0;z<(H-B)/46+1;z++)for(let i=Math.floor(dist/52)-2;i<(dist+W)/52+2;i++){const n=Math.abs(Math.sin(i*12.99+z*78.2+Math.floor(t*4)*3.7));g.globalAlpha=.12+n*.38;g.fillStyle=REGEN[(((i*2+z*3+Math.floor(t*2))%6)+6)%6];g.fillRect(i*52-dist+2,B+11+z*46,48,42)}g.globalAlpha=1}
+function alienpferd(x,yy){const n=Math.sin(t*5)*1.5;oval(x,yy-62,85,78,'#39ff8822');oval(x,yy-62,62,60,'#39ff8822');g.save();g.translate(x,yy);g.scale(-1.6,1.6);const S1='#0d0d15',S2='#1b1b29',N='#39ff88';
+ for(let i=0;i<4;i++)linie([[-22,-44+i*2],[-34,-42+i*4+Math.sin(t*6+i)*2],[-38,-24+i*5+Math.sin(t*6+i)*3]],i%2?N:'#12b8a0',3);
+ for(const bx of [-14,16])linie([[bx,-30],[bx+2,-15],[bx+1,-4]],S1,6);
+ oval(0,-37,25,14,S2);oval(-5,-44,15,4,'#4b3a86');for(const bx of [-19,11])linie([[bx,-30],[bx-1,-15],[bx,-4]],S2,6.5);for(const bx of [-19,-13,11,17])linie([[bx-1,-2.5],[bx+3,-2.5]],N,5);
+ linie([[16,-42],[26,-66+n]],S2,15);for(let i=0;i<6;i++)linie([[21-i*2.2,-74+i*6+n],[11-i*2,-70+i*6.5+n+Math.sin(t*7+i)*2]],i%2?'#12b8a0':N,4.5);
+ linie([[24,-76+n],[21,-86+n]],S2,6);linie([[31,-77+n],[31,-87+n]],S2,6);oval(31,-70+n,11,9.5,S2);linie([[34,-68+n],[47,-59+n]],S2,12);kreis(50,-59+n,1.6,N);linie([[42,-53.5+n],[48,-53.5+n]],N,1.4);
+ linie([[27,-78+n],[22,-97+n]],N,1.8);linie([[34,-78+n],[38,-97+n]],N,1.8);kreis(22,-98+n,3.4,N);kreis(38,-98+n,3.4,N);
+ for(const [a,b,q] of [[29,-72,3.8],[37,-70.5,3.8],[33,-78,3]]){kreis(a,b+n,q,N);kreis(a+1,b+n,q*.45,'#06210f')}g.restore()}
+// Reh im Sog: q läuft von 0 (normal) bis 1 (verschwunden)
+function rehImSog(q,zx,zy){g.save();g.translate(PX+(zx-PX)*q,B-y-30+(zy-(B-y-30))*q);g.rotate(q*q*9);const m=1-q*.85;g.scale(m,m);reh(0,30,false,false,true);g.restore()}
+
 function sprech(x,yy,s){g.font='800 15px "Trebuchet MS",system-ui,sans-serif';const w=g.measureText(s).width+24;x=Math.max(10,Math.min(W-w-10,x));g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(x,yy-32,w,32,14):g.rect(x,yy-32,w,32);g.fill();g.beginPath();g.moveTo(x+18,yy-2);g.lineTo(x+34,yy-2);g.lineTo(x+20,yy+10);g.fill();g.fillStyle='#3a1035';g.textAlign='left';g.textBaseline='middle';g.fillText(s,x+12,yy-15)}
 
 function male(){
@@ -352,15 +421,20 @@ function male(){
  for(let i=0;i<60;i++){const x=((i*137.5-dist*(.02+i%3*.015))%(W+20)+W+20)%(W+20)-10,yy=(i*71.3)%(B*.75);g.globalAlpha=.35+.35*Math.sin(t*2+i);kreis(x,yy,i%7?1.2:2.2,'#fff')}g.globalAlpha=1;
  if(stufe<PLUTO&&!(stufe===NEPTUN&&(zustand==='finale'||zustand==='fertig'))){const f=Math.min(1,dist/P.l);himmelsplanet(stufe+1,W*(.86-f*.2),B*.40,28+f*34)}
  g.globalAlpha=.45;for(const [e,h,q] of [[.15,75,.011],[.35,38,.017]]){g.fillStyle=cb;g.beginPath();g.moveTo(-63,B+5);for(let x=-63;x<=W+72;x+=9){const w=(x+dist*e)*q;g.lineTo(x,B-h-Math.sin(w)*h*.35-Math.sin(w*2.3)*h*.2)}g.lineTo(W+72,B+5);g.fill()}g.globalAlpha=1;
+ if(stufe===DISCO)discoHinten();
  // Boden
  g.fillStyle=cb;g.fillRect(-90,B,W+180,H-B+90);g.fillStyle=ck;g.fillRect(-90,B,W+180,9);
  for(let i=Math.floor(dist/90)-1;i<(dist+W)/90+1;i++){const r=Math.abs(Math.sin(i*91.7));oval(i*90-dist,B+30+r*(H-B-45),12+r*20,4+r*6,'#0000001f')}
+ if(stufe===DISCO)discoBoden();
  for(const o of objekte)if(o.typ==='krater'){const x=o.x-dist;g.fillStyle='#12081f';g.beginPath();g.moveTo(x-o.w/2,B-1);g.lineTo(x+o.w/2,B-1);g.lineTo(x+o.w/2-12,H+90);g.lineTo(x-o.w/2+12,H+90);g.fill();for(let i=0;i<5;i++)kreis(x-24+i*12,B+25+(i*47)%80,1.3,'#fff8')}
  if(stufe===1&&zustand==='lauf')for(let i=0;i<14;i++){const s=wind-1,x=((i*97-t*(260+i*23)*(s>0?-1:1))%(W+120)+W+120)%(W+120)-60,yy=B*.25+(i*53)%(B*.7);g.globalAlpha=Math.min(.55,Math.abs(s)*2.6);linie([[x,yy],[x+34+i*3,yy]],'#fff2dd',2)}g.globalAlpha=1;
- if(stufe!==PLUTO&&zustand!=='start'){const x=P.l/2+PX-dist;if(x>-60&&x<W+60){linie([[x,B],[x,B-96]],'#fff',4);g.fillStyle=halb?'#5fd97a':'#ff5fa2';g.beginPath();g.moveTo(x+2,B-96);g.lineTo(x+40+Math.sin(t*6)*3,B-82);g.lineTo(x+2,B-66);g.fill()}}
+ if(stufe<PLUTO&&zustand!=='start'){const x=P.l/2+PX-dist;if(x>-60&&x<W+60){linie([[x,B],[x,B-96]],'#fff',4);g.fillStyle=halb?'#5fd97a':'#ff5fa2';g.beginPath();g.moveTo(x+2,B-96);g.lineTo(x+40+Math.sin(t*6)*3,B-82);g.lineTo(x+2,B-66);g.fill()}}
  for(const o of objekte){const x=o.x-dist,yy=B-o.h;
   if(o.typ==='springer'){const d=1-Math.min(1,o.h/30)*.18;oval(x,B+4,18-o.h*.08,4,'#0003');g.save();g.translate(x,yy);g.scale(2-d,d);linie([[-9,-4],[-14,0]],'#c22f7d',6);linie([[9,-4],[14,0]],'#c22f7d',6);oval(0,-16,17,15,'#ff5fa2');linie([[-7,-28],[-10,-37]],'#ff5fa2',3);linie([[7,-28],[10,-37]],'#ff5fa2',3);kreis(-10,-38,3.4,'#ffe14d');kreis(10,-38,3.4,'#ffe14d');kreis(-6,-19,5,'#fff');kreis(6,-19,5,'#fff');kreis(-7,-18,2.4,'#111');kreis(5,-18,2.4,'#111');oval(-1,-9,5,2.6,'#5c0f38');g.restore();continue}
   if(o.typ==='ring'){g.strokeStyle='#8c6a2c';g.lineWidth=13;g.beginPath();g.ellipse(x,yy+9,o.w/2-4,7,0,0,7);g.stroke();g.strokeStyle='#ffe7a3';g.lineWidth=8;g.beginPath();g.ellipse(x,yy+6,o.w/2-4,6,0,0,7);g.stroke();continue}
+  if(o.typ==='mutter'){mutterschiff(x,yy);continue}
+  if(o.typ==='platte'){oval(x,yy,25,25,'#ff5fd233');malePlatte(x,yy+Math.sin(t*4+o.r*9)*3,18,REGEN[(o.r*6)|0]);continue}
+  if(o.typ==='box'){const p=1+Math.max(0,Math.sin(t*12.5))*.06;g.save();g.translate(x,B);g.scale(p,p);g.fillStyle='#0f0f1a';g.fillRect(-19,-o.hh-2,38,o.hh+2);g.strokeStyle='#ff5fd2';g.lineWidth=2;g.strokeRect(-18,-o.hh-1,36,o.hh);for(let i=0;i<(o.hh>40?2:1);i++){kreis(0,-17-i*26,12,'#3b3b58');kreis(0,-17-i*26,8*p,'#15151f');kreis(0,-17-i*26,3.4,'#ff5fd2')}g.restore();continue}
   if(o.typ==='tinte'){oval(x,yy+1,20,5,'#1a1030');oval(x,yy-9,16,14,'#6a35bd');oval(x-9,yy-20,5,6,'#6a35bd');oval(x+8,yy-23,4,6,'#6a35bd');kreis(x-5,yy-12,3.6,'#fff');kreis(x+5,yy-12,3.6,'#fff');kreis(x-6,yy-11,1.8,'#000');kreis(x+4,yy-11,1.8,'#000');oval(x-8,yy-19,2,3,'#7a62c9');continue}
   if(o.typ==='blatt'){g.save();g.translate(x,yy-13+Math.sin(t*6+o.r*9)*3);g.rotate(Math.sin(t*7+o.r*9)*.25);g.fillStyle='#fffaf0';g.fillRect(-20,-13,40,26);g.fillStyle='#b3a58c';for(let j=0;j<4;j++)g.fillRect(-15,-8+j*5,j===3?16:30,1.8);linie([[-6,-16],[6,-10]],'#d6263c',2.5);linie([[6,-16],[-6,-10]],'#d6263c',2.5);g.restore();continue}
   if(o.typ==='futter'){oval(x,yy,29,29,'#ffe14d33');zeigBuch(x,yy,BUECHER[o.nr].f,1,Math.sin(t*4)*.15);continue}
@@ -380,7 +454,10 @@ function male(){
  if(stufe===NEPTUN&&(zustand==='finale'||zustand==='fertig'))babyNeptun(Math.min(W-68,PX+215),B);
  if(ein)REGEN.forEach((c,i)=>{const p=[];for(let x=-66;x<=PX-14;x+=8)p.push([x,fuss-43+i*6+Math.sin(x*.05+t*9)*4]);linie(p,c,6.5)});
  if(y>=0)oval(PX,B+4,22-Math.min(12,y*.07),4,'#0003');
- if(!(schutz>0&&!ein&&zustand==='lauf'&&(t*12|0)%2)&&!(ein&&einhorn<1.2&&(t*10|0)%2))reh(PX,fuss,ein,zustand==='lauf'&&boden||zustand==='start',!boden&&zustand==='lauf');
+ if(stufe===DISCO&&zustand==='beam')alienpferd(Math.min(W-82,PX+250),B);
+ if(zustand==='sog')rehImSog(Math.min(1,endeT/1.2),sogX,B-150);
+ else if(zustand==='beam'&&endeT>2.4){const q=Math.min(1,endeT-2.4);g.fillStyle='#39ff8855';g.fillRect(PX-34,-90,68,B+90);rehImSog(q,PX,B*.3)}
+ else if(!(schutz>0&&!ein&&zustand==='lauf'&&(t*12|0)%2)&&!(ein&&einhorn<1.2&&(t*10|0)%2))reh(PX,fuss,ein,zustand==='lauf'&&boden||zustand==='start',!boden&&zustand==='lauf');
  else if(ein)reh(PX,fuss,false,boden,!boden);
  if(zustand==='lauf'){
   if(schild)for(let i=0;i<7;i++){const a=t*2+i*Math.PI*2/7;g.save();g.translate(PX+5+Math.cos(a)*46,fuss-36+Math.sin(a)*46);g.rotate(a);g.fillStyle='#fffaf0';g.fillRect(-6,-8,12,16);g.fillStyle='#b3a58c';for(let j=0;j<3;j++)g.fillRect(-4,-5+j*4,8,1.3);g.restore()}
@@ -388,16 +465,18 @@ function male(){
   let r=0;for(const [v,b] of [[fluegel,0],[magnet,2]])if(v>0){linie([[PX-24,fuss+16+r],[PX+24,fuss+16+r]],'#0005',6);linie([[PX-24,fuss+16+r],[PX-24+48*v/BUECHER[b].z,fuss+16+r]],BUECHER[b].f,4);r+=9}}
  for(const p of teile){g.globalAlpha=Math.min(1,p.l*2);kreis(p.x-dist,B-p.y,p.r,p.f)}g.globalAlpha=1;
  if(blaseT>0&&zustand!=='fertig')sprech(PX+18,fuss-(ein?100:92),blase);
+ if(zustand==='beam'&&endeT>.15){const x=Math.min(W-82,PX+250)-100;sprech(x,B-172,endeT<1.5?'Neigh-ce Platten!':'Auf Wiehersehen!')}
  if(boss&&boss.redeT>0){const [hx,hy]=wurmKopf();sprech(hx-90,hy-72,boss.rede)}
  if(stufe===NEPTUN&&zustand==='finale'&&endeT>.5)sprech(Math.min(W-68,PX+215)-34,B-150,'PAPA!!!');
  g.shadowColor='#000b';g.shadowBlur=7*S;
- if(buchBanner>0&&banner<=0&&zustand==='lauf'){g.globalAlpha=Math.min(1,buchBanner*2);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='800 25px "Trebuchet MS",system-ui,sans-serif';g.fillText('„'+buch.t+'“',W/2,B*.36,W-24);g.font='600 17px "Trebuchet MS",system-ui,sans-serif';g.fillText(buch.s,W/2,B*.36+30,W-24);g.globalAlpha=1}
+ if(buchBanner>0&&banner<=0&&zustand==='lauf'){g.globalAlpha=Math.min(1,buchBanner*2);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='800 25px "Trebuchet MS",system-ui,sans-serif';g.fillText(outfitT>0||boss?buch.t:'„'+buch.t+'“',W/2,B*.36,W-24);g.font='600 17px "Trebuchet MS",system-ui,sans-serif';g.fillText(buch.s,W/2,B*.36+30,W-24);g.globalAlpha=1}
  if(banner>0&&zustand==='lauf'){g.globalAlpha=Math.min(1,banner*2);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='800 46px "Trebuchet MS",system-ui,sans-serif';g.fillText(P.n,W/2,B*.36);g.font='600 18px "Trebuchet MS",system-ui,sans-serif';g.fillText(P.s,W/2,B*.36+38,W-24);g.globalAlpha=1}
  g.shadowBlur=0;g.shadowColor='transparent';
+ if(blitz>0){g.globalAlpha=Math.min(1,blitz);g.fillStyle='#eafff2';g.fillRect(-90,-90,W+180,H+180);g.globalAlpha=1}
 }
 let hudAlt='';
 function hud(){const h='❤️'.repeat(Math.max(0,herz))+'🖤'.repeat(3-Math.max(0,herz)),z=(stufe===PLUTO&&zustand!=='start'?Math.floor(dist/50)+' m   ':'')+'⭐ '+punkte,k=h+z;if(k!==hudAlt){hudAlt=k;$('herzen').textContent=h;$('punkte').textContent=z}
- $('weg').style.visibility=stufe===PLUTO||zustand==='start'?'hidden':'';$('fuell').style.width=Math.min(100,dist/PLANETEN[stufe].l*100)+'%'}
+ $('weg').style.visibility=stufe===PLUTO||zustand==='start'?'hidden':'';$('weg').lastChild.style.display=stufe===DISCO?'none':'';$('fuell').style.width=Math.min(100,dist/PLANETEN[stufe].l*100)+'%'}
 
 let letzte=0,rest=0;
 function bild(z){const d=Math.min(.05,(z-letzte)/1000||0);letzte=z;rest+=d;while(rest>=1/120){schritt(1/120);rest-=1/120}musik();male();hud();requestAnimationFrame(bild)}
