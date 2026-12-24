@@ -3,6 +3,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#2a0f2e">
 <title>Marsdita</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marsdita">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Marsdita">
 <meta property="og:description" content="Ein Reh. Eine Mission. Baby Neptun wartet!">
@@ -641,4 +648,6 @@ function hud(){const h='❤️'.repeat(Math.max(0,herz))+'🖤'.repeat(3-Math.ma
 let letzte=0,rest=0;
 function bild(z){const d=Math.min(.05,(z-letzte)/1000||0);letzte=z;rest+=d;while(rest>=1/120){schritt(1/120);rest-=1/120}musik();male();hud();requestAnimationFrame(bild)}
 planetenkarte();requestAnimationFrame(bild);
+// Offline-Start als Web-App (nur auf der eigenen Seite, nicht im claude.ai-Fenster)
+if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
